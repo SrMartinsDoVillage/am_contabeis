@@ -20,13 +20,12 @@ tailwind.config = {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 
 <style>
-:root{--bg:#07080F;--surf:#0D1120;--bord:#1E2D4A;--navy-a:#3B82F6;--navy-b:#2563EB;--navy-c:#1D4ED8;--gold-a:#FCD34D;--gold-b:#F59E0B;--gold-c:#D97706;--em:#10B981;--red:#EF4444;color-scheme:dark}
+:root{--bg:#07080F;--surf:#0D1120;--bord:#1E2D4A;--navy-a:#3B82F6;--navy-b:#2563EB;--navy-c:#1D4ED8;--em:#10B981;--red:#EF4444;color-scheme:dark}
 html,body{background:var(--bg);color:#E8EDF5;font-family:'Inter',sans-serif;margin:0;padding:0;scroll-behavior:smooth}
 
 /* gradient text */
 .gt{background:linear-gradient(to bottom,#60A5FA,#2563EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .gt-h{background:linear-gradient(to right,#93C5FD,#3B82F6,#1D4ED8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.gt-gold{background:linear-gradient(to right,#FCD34D,#F59E0B,#D97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .gt-red{background:linear-gradient(to right,#EF4444,#DC2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 
 /* glow */
@@ -35,12 +34,8 @@ html,body{background:var(--bg);color:#E8EDF5;font-family:'Inter',sans-serif;marg
 /* glass */
 .glass{background:rgba(18,18,21,0.80);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 
-/* gold btn (CTA principal - mantido para conversão) */
-.btn-gold{position:relative;overflow:hidden;background:linear-gradient(135deg,#FCD34D,#D97706);color:#0D1120;font-weight:700}
-.btn-gold::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(to right,transparent,rgba(255,255,255,0.4),transparent);transform:skewX(-20deg);transition:left .7s ease;pointer-events:none}
-.btn-gold:hover::after{left:130%}
-/* navy btn */
-.btn-navy{position:relative;overflow:hidden;background:linear-gradient(135deg,#3B82F6,#1D4ED8);color:#fff;font-weight:700}
+/* CTA principal (azul navy) */
+.btn-navy{position:relative;overflow:hidden;background:linear-gradient(135deg,#2563EB,#1E40AF);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px rgba(147,197,253,0.28),0 8px 28px rgba(37,99,235,0.38)}
 .btn-navy::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(to right,transparent,rgba(255,255,255,0.3),transparent);transform:skewX(-20deg);transition:left .7s ease;pointer-events:none}
 .btn-navy:hover::after{left:130%}
 
@@ -52,7 +47,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#1E3A6B;border-radius:2px}
 
 /* progress */
-#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(to right,#3B82F6,#FCD34D);z-index:200;transition:width .1s linear}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(to right,#2563EB,#93C5FD);z-index:200;transition:width .1s linear}
 
 /* ticker */
 .twrap{overflow:hidden;white-space:nowrap}
@@ -222,7 +217,7 @@ function Nav({sec}){
       style:{maxWidth:'880px',width:'100%'}
     },
       React.createElement('div',{className:'flex items-center gap-2 cursor-pointer mr-3',onClick:()=>go('inicio')},
-        React.createElement('div',{className:'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0',style:{background:'linear-gradient(135deg,#FCD34D,#D97706)',color:'#09090B'}},'AM'),
+        React.createElement('div',{className:'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0',style:{background:'linear-gradient(135deg,#2563EB,#1E40AF)',color:'#fff'}},'AM'),
         React.createElement('span',{className:'hidden sm:block font-display font-semibold text-sm text-zinc-50 tracking-wide'},'Contábeis')
       ),
       React.createElement('div',{className:'hidden md:flex items-center gap-5'},
@@ -230,7 +225,7 @@ function Nav({sec}){
       ),
       React.createElement('button',{
         onClick:()=>go('calc'),
-        className:'ml-auto btn-gold px-4 py-2 rounded-full text-xs flex-shrink-0'
+        className:'ml-auto btn-navy px-4 py-2 rounded-full text-xs flex-shrink-0'
       },'Calcular agora'),
       React.createElement('button',{onClick:()=>setMo(!mo),className:'md:hidden ml-2 text-zinc-400 p-1'},
         React.createElement('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2},
@@ -253,7 +248,7 @@ function Hero({fat,setFat}){
 
   return React.createElement('section',{id:'inicio',className:'relative min-h-screen flex items-center pt-28 pb-16 px-4 overflow-hidden'},
     React.createElement('div',{className:'glow',style:{width:700,height:700,left:'-20%',top:'5%',background:'rgba(239,68,68,0.06)'}}),
-    React.createElement('div',{className:'glow',style:{width:500,height:500,right:'-10%',bottom:'10%',background:'rgba(245,158,11,0.08)'}}),
+    React.createElement('div',{className:'glow',style:{width:500,height:500,right:'-10%',bottom:'10%',background:'rgba(59,130,246,0.08)'}}),
 
     React.createElement('div',{className:'relative z-10 w-full mx-auto',style:{maxWidth:'1200px'}},
       React.createElement('div',{className:'grid lg:grid-cols-2 gap-14 items-center'},
@@ -292,7 +287,7 @@ function Hero({fat,setFat}){
               [3000,15000,50000,30000,80000,150000].slice(0,3).map(v=>
                 React.createElement('button',{key:v,onClick:()=>setFat(v),
                   className:'rounded-xl py-1.5 text-xs border transition-colors',
-                  style:fat===v?{background:'rgba(245,158,11,0.1)',borderColor:'rgba(245,158,11,0.4)',color:'#93C5FD'}:{borderColor:'#27272A',color:'#71717A'}
+                  style:fat===v?{background:'rgba(59,130,246,0.1)',borderColor:'rgba(59,130,246,0.4)',color:'#93C5FD'}:{borderColor:'#27272A',color:'#71717A'}
                 },'R$ '+f0(v))
               )
             )
@@ -303,7 +298,7 @@ function Hero({fat,setFat}){
           React.createElement('div',{className:'flex flex-wrap gap-3'},
             React.createElement('button',{
               onClick:()=>document.getElementById('calc')?.scrollIntoView({behavior:'smooth'}),
-              className:'btn-gold px-7 py-4 rounded-full text-sm shadow-lg',
+              className:'btn-navy px-7 py-4 rounded-full text-sm shadow-lg',
               style:{boxShadow:'0 8px 32px rgba(59,130,246,0.3)'}
             },'Descobrir quanto estou perdendo →'),
             React.createElement('a',{
@@ -352,7 +347,7 @@ function Hero({fat,setFat}){
 
             React.createElement('button',{
               onClick:()=>document.getElementById('calc')?.scrollIntoView({behavior:'smooth'}),
-              className:'btn-gold w-full py-4 rounded-2xl text-sm mt-5',
+              className:'btn-navy w-full py-4 rounded-2xl text-sm mt-5',
               style:{boxShadow:'0 8px 32px rgba(59,130,246,0.25)'}
             },'Calcular com meus dados reais →')
           ),
@@ -376,7 +371,7 @@ function LossBar({fat,folha}){
   const p=presumido(fat,folha,'int');
   const mx=Math.max(s.val,p.val);
   const rows=[
-    {l:'Com planejamento (Simples III)',v:s.val,c:'#F59E0B'},
+    {l:'Com planejamento (Simples III)',v:s.val,c:'#3B82F6'},
     {l:'Sem planejamento (Presumido)',v:p.val,c:'#EF4444'},
   ];
   return React.createElement('div',{className:'space-y-2.5'},
@@ -475,7 +470,7 @@ function MidCTA({fat}){
     React.createElement('div',{className:'mx-auto',style:{maxWidth:'900px'}},
       React.createElement('div',{
         className:'rounded-3xl border p-8 flex flex-col md:flex-row items-center justify-between gap-6',
-        style:{background:'linear-gradient(135deg,rgba(245,158,11,0.06),rgba(252,211,77,0.03))',borderColor:'rgba(59,130,246,0.2)',boxShadow:'0 0 80px rgba(245,158,11,0.06)'}
+        style:{background:'linear-gradient(135deg,rgba(59,130,246,0.06),rgba(96,165,250,0.03))',borderColor:'rgba(59,130,246,0.2)',boxShadow:'0 0 80px rgba(59,130,246,0.06)'}
       },
         React.createElement('div',{},
           React.createElement('p',{className:'text-zinc-500 text-sm mb-1'},'Se enquadra em algum cenário acima?'),
@@ -488,7 +483,7 @@ function MidCTA({fat}){
         React.createElement('div',{className:'flex gap-3 flex-shrink-0'},
           React.createElement('button',{
             onClick:()=>document.getElementById('calc')?.scrollIntoView({behavior:'smooth'}),
-            className:'btn-gold px-6 py-3.5 rounded-full text-sm',
+            className:'btn-navy px-6 py-3.5 rounded-full text-sm',
             style:{boxShadow:'0 8px 24px rgba(59,130,246,0.3)'}
           },'Usar a calculadora →'),
           React.createElement('a',{
@@ -544,7 +539,7 @@ function Calculadora({fat,setFat}){
   );
 
   return React.createElement('section',{id:'calc',className:'py-24 px-4 relative'},
-    React.createElement('div',{className:'glow',style:{width:800,height:800,left:'50%',top:'20%',transform:'translateX(-50%)',background:'rgba(245,158,11,0.05)'}}),
+    React.createElement('div',{className:'glow',style:{width:800,height:800,left:'50%',top:'20%',transform:'translateX(-50%)',background:'rgba(59,130,246,0.05)'}}),
 
     React.createElement('div',{className:'relative z-10 mx-auto rv',style:{maxWidth:'1200px'}},
       React.createElement('div',{className:'text-center mb-12'},
@@ -564,10 +559,10 @@ function Calculadora({fat,setFat}){
             React.createElement('div',{className:'grid grid-cols-2 gap-2 mb-8'},
               ATVS.map(a=>React.createElement('button',{key:a.k,onClick:()=>setAtv(a.k),
                 className:'rounded-2xl p-3.5 border text-left transition-all',
-                style:atv===a.k?{background:'rgba(245,158,11,0.07)',borderColor:'rgba(245,158,11,0.5)'}:{background:'transparent',borderColor:'#27272A'}
+                style:atv===a.k?{background:'rgba(59,130,246,0.07)',borderColor:'rgba(59,130,246,0.5)'}:{background:'transparent',borderColor:'#27272A'}
               },
                 React.createElement('p',{className:'text-sm font-medium text-zinc-200 leading-tight'},a.l),
-                React.createElement('p',{className:'text-xs mt-1',style:{color:atv===a.k?'#F59E0B':'#52525B'}},a.s)
+                React.createElement('p',{className:'text-xs mt-1',style:{color:atv===a.k?'#60A5FA':'#52525B'}},a.s)
               ))
             ),
 
@@ -598,7 +593,7 @@ function Calculadora({fat,setFat}){
             /* Economia banner */
             eco>0&&React.createElement('div',{
               className:'rounded-2xl p-5 mb-6 border',
-              style:{borderColor:'rgba(59,130,246,0.3)',background:'rgba(252,211,77,0.04)',boxShadow:'0 0 60px rgba(245,158,11,0.08)'}
+              style:{borderColor:'rgba(59,130,246,0.3)',background:'rgba(96,165,250,0.04)',boxShadow:'0 0 60px rgba(59,130,246,0.08)'}
             },
               React.createElement('div',{className:'flex justify-between items-start flex-wrap gap-4'},
                 React.createElement('div',{},
@@ -620,7 +615,7 @@ function Calculadora({fat,setFat}){
             atv==='int'&&React.createElement('div',{className:'rounded-2xl p-4 mb-5 border',style:{background:'#0C0C0E',borderColor:'#27272A'}},
               React.createElement('div',{className:'flex justify-between items-center mb-3'},
                 React.createElement('p',{className:'text-xs tracking-widest uppercase text-zinc-500'},'Fator R'),
-                React.createElement('span',{className:'text-sm font-semibold tn',style:{color:fr>=0.28?'#10B981':'#F59E0B'}},frPct+'%')
+                React.createElement('span',{className:'text-sm font-semibold tn',style:{color:fr>=0.28?'#10B981':'#60A5FA'}},frPct+'%')
               ),
               React.createElement('div',{className:'relative h-3 rounded-full mb-3',style:{background:'#1C1C1F'}},
                 React.createElement('div',{className:'h-full rounded-full',style:{width:Math.min(fr/.35*100,100)+'%',background:fr>=0.28?'linear-gradient(to right,#10B981,#059669)':'linear-gradient(to right,#60A5FA,#2563EB)',transition:'width .5s ease'}}),
@@ -665,7 +660,7 @@ function Calculadora({fat,setFat}){
                       React.createElement('td',{className:'py-2 text-zinc-300'},o.l),
                       React.createElement('td',{className:'py-2 tn text-zinc-400'},f2(o.a)+'%'),
                       React.createElement('td',{className:'py-2 tn text-zinc-400'},fR(o.v)),
-                      React.createElement('td',{className:'py-2 tn',style:{color:o.k===best.k?'#F59E0B':'#52525B'}},fR(o.v*12))
+                      React.createElement('td',{className:'py-2 tn',style:{color:o.k===best.k?'#60A5FA':'#52525B'}},fR(o.v*12))
                     )))
                   )
                 )
@@ -676,7 +671,7 @@ function Calculadora({fat,setFat}){
             React.createElement('a',{
               href:'https://api.whatsapp.com/send?phone=5531971743868&text='+msgWA,
               target:'_blank',rel:'noopener',
-              className:'btn-gold flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-sm',
+              className:'btn-navy flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-sm',
               style:{boxShadow:'0 8px 40px rgba(59,130,246,0.3)'}
             },
               React.createElement('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'currentColor'},React.createElement('path',{d:'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'})),
@@ -800,7 +795,7 @@ function Antonio(){
           React.createElement('a',{
             href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Olá Antônio! Vi o seu site e quero conversar sobre a minha empresa.'),
             target:'_blank',rel:'noopener',
-            className:'btn-gold inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm',
+            className:'btn-navy inline-flex items-center gap-2 px-7 py-4 rounded-full text-sm',
             style:{boxShadow:'0 8px 32px rgba(59,130,246,0.3)'}
           },'Falar com o Antônio agora →')
         )
@@ -838,7 +833,7 @@ function FAQ(){
             React.createElement('span',{className:'font-medium text-zinc-200 text-sm'},f.q),
             React.createElement('span',{
               className:'w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 transition-all',
-              style:op===i?{background:'linear-gradient(135deg,#FCD34D,#D97706)',color:'#09090B',transform:'rotate(180deg)'}:{background:'#1C1C1F',color:'#71717A',transform:'none'}
+              style:op===i?{background:'linear-gradient(135deg,#2563EB,#1E40AF)',color:'#fff',transform:'rotate(180deg)'}:{background:'#1C1C1F',color:'#71717A',transform:'none'}
             },'▾')
           ),
           React.createElement('div',{className:'acc '+(op===i?'open':'')},
@@ -849,14 +844,14 @@ function FAQ(){
       /* Final CTA */
       React.createElement('div',{
         className:'mt-12 rounded-3xl border p-8 text-center',
-        style:{background:'rgba(245,158,11,0.03)',borderColor:'rgba(59,130,246,0.2)'}
+        style:{background:'rgba(59,130,246,0.03)',borderColor:'rgba(59,130,246,0.2)'}
       },
         React.createElement('h3',{className:'font-display font-semibold text-zinc-50 text-2xl mb-3'},'Sua pergunta não está aqui?'),
         React.createElement('p',{className:'text-zinc-400 text-sm mb-6'},'Manda no WhatsApp. Respondo em até 1 hora em dias úteis.'),
         React.createElement('a',{
           href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Olá Antônio! Tenho uma dúvida sobre contabilidade para a minha empresa.'),
           target:'_blank',rel:'noopener',
-          className:'btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm',
+          className:'btn-navy inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm',
           style:{boxShadow:'0 8px 32px rgba(59,130,246,0.25)'}
         },'Perguntar no WhatsApp →')
       )
@@ -876,7 +871,7 @@ function DiagCTA({fat}){
     {l:'Sem compromisso',c:'navy'},
   ];
   return React.createElement('section',{className:'py-24 px-4 relative overflow-hidden'},
-    React.createElement('div',{className:'glow',style:{width:600,height:600,left:'50%',top:'50%',transform:'translate(-50%,-50%)',background:'rgba(245,158,11,0.07)'}}),
+    React.createElement('div',{className:'glow',style:{width:600,height:600,left:'50%',top:'50%',transform:'translate(-50%,-50%)',background:'rgba(59,130,246,0.07)'}}),
     React.createElement('div',{className:'relative z-10 mx-auto text-center',style:{maxWidth:'800px'}},
       React.createElement('p',{className:'text-xs tracking-widest uppercase text-blue-400 mb-4'},'Primeiro passo gratuito'),
       React.createElement('h2',{className:'font-display font-semibold text-zinc-50 mb-4',style:{fontSize:'clamp(2.2rem,5vw,3.5rem)'}},
@@ -890,14 +885,14 @@ function DiagCTA({fat}){
       ),
       React.createElement('div',{className:'flex flex-wrap justify-center gap-2 mb-10'},
         pills.map(pl=>React.createElement('span',{key:pl.l,className:'tpill',
-          style:{color:pl.c==='emerald'?'#6EE7B7':'#FCD34D',borderColor:pl.c==='emerald'?'rgba(16,185,129,0.25)':'rgba(59,130,246,0.25)',background:pl.c==='emerald'?'rgba(16,185,129,0.06)':'rgba(252,211,77,0.06)'}
+          style:{color:pl.c==='emerald'?'#6EE7B7':'#93C5FD',borderColor:pl.c==='emerald'?'rgba(16,185,129,0.25)':'rgba(59,130,246,0.25)',background:pl.c==='emerald'?'rgba(16,185,129,0.06)':'rgba(96,165,250,0.06)'}
         },pl.l))
       ),
       React.createElement('a',{
         href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Olá Antônio! Quero o diagnóstico tributário gratuito.\n\nFaturamento aprox.: '+fR(fat)+'/mês\nRamo: (vou informar)\n\nPode me ajudar?'),
         target:'_blank',rel:'noopener',
-        className:'btn-gold inline-flex items-center gap-3 px-10 py-5 rounded-full text-base',
-        style:{boxShadow:'0 16px 60px rgba(245,158,11,0.35)',fontSize:'1rem'}
+        className:'btn-navy inline-flex items-center gap-3 px-10 py-5 rounded-full text-base',
+        style:{boxShadow:'0 16px 60px rgba(37,99,235,0.45)',fontSize:'1rem'}
       },
         React.createElement('svg',{width:22,height:22,viewBox:'0 0 24 24',fill:'currentColor'},React.createElement('path',{d:'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'})),
         'Pedir diagnóstico gratuito agora'
@@ -910,12 +905,12 @@ function DiagCTA({fat}){
 /* ── FOOTER ── */
 function Footer(){
   const go=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
-  return React.createElement('footer',{className:'pt-16 pb-10 px-4 border-t',style:{background:'#050507',borderColor:'rgba(252,211,77,0.1)'}},
+  return React.createElement('footer',{className:'pt-16 pb-10 px-4 border-t',style:{background:'#050507',borderColor:'rgba(96,165,250,0.1)'}},
     React.createElement('div',{className:'mx-auto',style:{maxWidth:'1200px'}},
       React.createElement('div',{className:'grid md:grid-cols-3 gap-10 mb-10'},
         React.createElement('div',{},
           React.createElement('div',{className:'flex items-center gap-2 mb-4'},
-            React.createElement('div',{className:'w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold',style:{background:'linear-gradient(135deg,#FCD34D,#D97706)',color:'#09090B'}},'AM'),
+            React.createElement('div',{className:'w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold',style:{background:'linear-gradient(135deg,#2563EB,#1E40AF)',color:'#fff'}},'AM'),
             React.createElement('span',{className:'font-display font-semibold text-zinc-50 text-lg'},'Contábeis')
           ),
           React.createElement('p',{className:'text-zinc-500 text-sm leading-relaxed'},'Engenharia tributária para pequenas e médias empresas. Belo Horizonte · MG · Todo o Brasil.'),
@@ -936,7 +931,7 @@ function Footer(){
           React.createElement('a',{
             href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Olá! Vim pelo site da AM Contábeis.'),
             target:'_blank',rel:'noopener',
-            className:'btn-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm'
+            className:'btn-navy inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm'
           },'Iniciar conversa')
         )
       ),
