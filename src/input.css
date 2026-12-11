@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fontes hospedadas no próprio site (sem Google Fonts) ── */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+
+/* ── Base ── */
+:root{--bg:#07080F;--surf:#0D1120;--bord:#1E2D4A;--navy-a:#3B82F6;--navy-b:#2563EB;--navy-c:#1D4ED8;--em:#10B981;--red:#EF4444;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+html,body{background:var(--bg);color:#E8EDF5;font-family:'Inter',system-ui,sans-serif;margin:0;padding:0}
+body{overflow-x:clip}
+/* algarismos alinhados na fonte de títulos (o padrão da Cormorant é estilo antigo, que dificulta ler valores em R$) */
+.font-display{font-feature-settings:'lnum' 1}
+
+/* foco visível para quem navega pelo teclado */
+:focus-visible{outline:2px solid #93C5FD;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:300;background:#2563EB;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px}
+.skip:focus{left:12px}
+
+/* gradient text */
+.gt{background:linear-gradient(to bottom,#60A5FA,#2563EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gt-h{background:linear-gradient(to right,#93C5FD,#3B82F6,#1D4ED8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gt-red{background:linear-gradient(to right,#EF4444,#DC2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* glow */
+.glow{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none}
+
+/* glass */
+.glass{background:rgba(14,21,39,0.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+
+/* CTA principal (azul navy) */
+.btn-navy{position:relative;overflow:hidden;background:linear-gradient(135deg,#2563EB,#1E40AF);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px rgba(147,197,253,0.28),0 8px 28px rgba(37,99,235,0.38)}
+.btn-navy::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(to right,transparent,rgba(255,255,255,0.3),transparent);transform:skewX(-20deg);transition:left .7s ease;pointer-events:none}
+.btn-navy:hover::after{left:130%}
+
+/* controles deslizantes: área de toque maior e visual igual em todos os navegadores */
+:where(input[type=range]){margin-block:-10px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:24px;background:transparent;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:#1E2D4A}
+input[type=range]::-moz-range-track{height:4px;border-radius:999px;background:#1E2D4A}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;margin-top:-10px;width:24px;height:24px;border-radius:50%;border:0;background:linear-gradient(135deg,#60A5FA,#2563EB);box-shadow:0 0 12px rgba(59,130,246,0.6)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:0;background:linear-gradient(135deg,#60A5FA,#2563EB);box-shadow:0 0 12px rgba(59,130,246,0.6)}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#1E3A6B;border-radius:2px}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(to right,#2563EB,#93C5FD);z-index:200;transition:width .1s linear}
+
+/* ticker */
+.twrap{overflow:hidden;white-space:nowrap}
+.ttrack{display:inline-block;animation:ticker 32s linear infinite}
+
+/* nav link */
+.nl{position:relative}.nl::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:linear-gradient(to right,#60A5FA,#2563EB);transition:width .3s ease}.nl:hover::after,.nl.on::after{width:100%}
+
+/* accordion (conteúdo fechado fica invisível também para leitores de tela) */
+.acc{overflow:hidden;max-height:0;visibility:hidden;transition:max-height .4s ease,visibility 0s linear .4s}
+.acc.open{max-height:600px;visibility:visible;transition:max-height .4s ease,visibility 0s}
+
+/* tabnum */
+.tn{font-variant-numeric:tabular-nums}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}
+
+/* pain badge pulse */
+@keyframes badge-pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.badge-pulse{animation:badge-pulse 2.5s ease-in-out infinite}
+
+/* card hover glow */
+.card-glow:hover{box-shadow:0 0 40px rgba(59,130,246,0.1),0 20px 60px rgba(0,0,0,0.6)}
+
+/* trust pill */
+.tpill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid;white-space:nowrap}
+
+/* waste counter */
+@keyframes waste-tick{0%,100%{opacity:1}50%{opacity:.7}}
+.waste-anim{animation:waste-tick 1s ease-in-out infinite}
+
+/* quem prefere menos movimento: sem animações contínuas, sem rolagem animada */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .ttrack{animation:none}
+  .rv{opacity:1;transform:none}
+}
