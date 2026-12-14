@@ -11,6 +11,7 @@ Cada push na `main` publica automaticamente.
 | `assets/app.js` | Aplicação React (calculadora, seções, FAQ). É aqui que se mudam textos e cálculos |
 | `src/input.css` + `tailwind.config.js` | Fonte do CSS (cores, fontes, animações) |
 | `assets/styles.css` | CSS compilado (**gerado**, não edite à mão) |
+| `index.html` (trecho entre `<!--prerender:start-->` e `<!--prerender:end-->`) | Cópia estática do site para buscadores e quem não usa JavaScript (**gerada** por `scripts/prerender.mjs`; não edite à mão) |
 | `assets/vendor`, `assets/fonts` | React e fontes hospedados no próprio site (**gerados** pelo build) |
 | `assets/img` | Fotos (WebP) e imagem de compartilhamento (`og.jpg`, 1200x630) |
 | `robots.txt`, `sitemap.xml`, `404.html` | SEO e página de erro |
@@ -20,7 +21,7 @@ Cada push na `main` publica automaticamente.
 ```bash
 npm ci            # uma vez
 # edite assets/app.js ou src/input.css
-npm run build     # recompila o CSS e atualiza assets/
+npm run build     # recompila o CSS, atualiza assets/ e regenera o conteúdo estático do index.html
 npm run check     # valida (sem amarelo, sem CDN externo, peso, acessibilidade mínima)
 npx serve .       # opcional: ver localmente
 git add -A && git commit -m "..." && git push

@@ -21,6 +21,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: CSS e vendor precisam estar commitados
-        run: git diff --exit-code -- assets/
+      - name: CSS, vendor e conteúdo estático precisam estar commitados
+        run: git diff --exit-code -- assets/ index.html
       - run: npm run check

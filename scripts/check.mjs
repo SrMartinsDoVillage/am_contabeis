@@ -59,7 +59,11 @@ for (const [name, src] of [['assets/app.js', app], ['src/input.css', css], ['ind
 
 // 6) Peso: o HTML fica leve, imagens otimizadas
 const kb = (p) => statSync(join(root, p)).size / 1024;
-if (kb('index.html') > 20) fail(`index.html com ${kb('index.html').toFixed(0)} KB (máx. 20 KB): não embuta imagens/base64 no HTML`);
+if (kb('index.html') > 150) fail(`index.html com ${kb('index.html').toFixed(0)} KB (máx. 150 KB): não embuta imagens/base64 no HTML`);
+// versão estática do conteúdo (gerada por scripts/prerender.mjs): precisa estar presente e em dia
+{ const h = read('index.html'); const a = h.indexOf('<!--prerender:start-->'), b = h.indexOf('<!--prerender:end-->');
+  if (a < 0 || b < a) fail('index.html sem as marcas do prerender');
+  else { const bloco = h.slice(a, b); if (!bloco.includes('<h1') || !bloco.includes('id="contato"')) fail('conteúdo estático ausente no index.html: rode npm run build'); } }
 if (/base64,/.test(html + app)) fail('há imagem base64 embutida: use arquivos em assets/img');
 for (const f of readdirSync(join(root, 'assets/img'))) if (kb('assets/img/' + f) > 150) fail(`imagem pesada: assets/img/${f} (${kb('assets/img/' + f).toFixed(0)} KB, máx. 150 KB)`);
 
