@@ -669,7 +669,7 @@ function Antonio(){
             'Você fala com quem ',React.createElement('span',{className:'gt-h italic'},'resolve')
           ),
           React.createElement('p',{className:'text-zinc-400 leading-relaxed'},
-            'Antônio Marcos atua como assessor empresarial e é procurador de 15 CNPJs ativos, com a rotina fiscal e contábil dessas empresas sob sua responsabilidade. Trabalha com clínicas, comércio e prestadores de serviço em BH e em todo o Brasil.'
+            'Antônio Marcos é assessor empresarial e contábil, procurador de 15 CNPJs ativos, e conta com 3 contadores com CRC ativo que assinam tecnicamente pelos trabalhos. Trabalha com clínicas, comércio e prestadores de serviço em BH e em todo o Brasil.'
           ),
           React.createElement('p',{className:'text-zinc-400 leading-relaxed'},
             'Sem secretária, sem redirecionamento. Você manda mensagem, o Antônio responde. A análise é feita com os seus números, não com uma estimativa genérica.'
