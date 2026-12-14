@@ -623,7 +623,6 @@ function Antonio(){
     {src:'assets/img/antonio-1.webp',w:800,h:983,alt:'Antônio Marcos — Retrato profissional'},
     {src:'assets/img/antonio-2.webp',w:800,h:1066,alt:'Antônio Marcos — Área de auditoria e fiscal'},
     {src:'assets/img/antonio-3.webp',w:800,h:1066,alt:'Antônio Marcos — Análise de documentos'},
-    {src:'assets/img/antonio-4.webp',w:800,h:1066,alt:'Antônio Marcos — Atendimento ao cliente'},
   ];
   const [idx,setIdx]=React.useState(0);
   const [pausa,setPausa]=React.useState(false);
