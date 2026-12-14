@@ -111,7 +111,7 @@ function Nav({sec}){
   const [mo,setMo]=useState(false);
   useEffect(()=>{const h=()=>setSc(window.scrollY>50);window.addEventListener('scroll',h,{passive:true});return()=>window.removeEventListener('scroll',h)},[]);
   const go=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMo(false)};
-  const lnks=[{id:'dor',l:'O Problema'},{id:'calc',l:'Calculadora'},{id:'svc',l:'Serviços'},{id:'antonio',l:'Quem Sou'},{id:'faq',l:'Dúvidas'}];
+  const lnks=[{id:'dor',l:'O Problema'},{id:'calc',l:'Calculadora'},{id:'svc',l:'Serviços'},{id:'antonio',l:'Quem Sou'},{id:'faq',l:'Dúvidas'},{id:'contato',l:'Contato'}];
   return React.createElement('header',{className:'fixed top-4 left-0 right-0 z-50 flex justify-center px-4'},
     React.createElement('nav',{
       'aria-label':'Principal',
@@ -122,18 +122,19 @@ function Nav({sec}){
         React.createElement('div',{className:'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0',style:{background:'linear-gradient(135deg,#2563EB,#1E40AF)',color:'#fff'}},'AM'),
         React.createElement('span',{className:'hidden sm:block font-display font-semibold text-sm text-zinc-50 tracking-wide'},'Contábeis')
       ),
-      React.createElement('div',{className:'hidden md:flex items-center gap-5'},
-        lnks.map(l=>React.createElement('a',{key:l.id,href:'#'+l.id,'aria-current':sec===l.id?'true':undefined,className:`nl text-xs font-medium transition-colors ${sec===l.id?'text-blue-400 on':'text-zinc-400 hover:text-zinc-50'}`},l.l))
+      React.createElement('div',{className:'hidden lg:flex items-center gap-5'},
+        lnks.map(l=>React.createElement('a',{key:l.id,href:'#'+l.id,'aria-current':sec===l.id?'true':undefined,className:`nl whitespace-nowrap text-xs font-medium transition-colors ${sec===l.id?'text-blue-400 on':'text-zinc-400 hover:text-zinc-50'}`},l.l))
       ),
-      React.createElement('a',{href:'#calc',className:'ml-auto btn-navy px-4 py-2 rounded-full text-xs flex-shrink-0 whitespace-nowrap'},'Calcular agora'),
-      React.createElement('button',{type:'button',onClick:()=>setMo(!mo),'aria-label':mo?'Fechar menu':'Abrir menu','aria-expanded':mo,'aria-controls':'menu-mobile',className:'md:hidden ml-2 text-zinc-400 p-2'},
+      React.createElement('a',{href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Olá Antônio! Vim pelo site da AM Contábeis e quero conversar.'),target:'_blank',rel:'noopener noreferrer',className:'ml-auto btn-navy inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs flex-shrink-0 whitespace-nowrap'},React.createElement('svg',{width:14,height:14,viewBox:'0 0 24 24',fill:'currentColor','aria-hidden':'true'},React.createElement('path',{d:WA_D})),'Falar no WhatsApp'),
+      React.createElement('button',{type:'button',onClick:()=>setMo(!mo),'aria-label':mo?'Fechar menu':'Abrir menu','aria-expanded':mo,'aria-controls':'menu-mobile',className:'lg:hidden ml-2 text-zinc-400 p-2'},
         React.createElement('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2},
           mo?React.createElement('path',{d:'M6 18L18 6M6 6l12 12'}):React.createElement('path',{d:'M3 12h18M3 6h18M3 18h18'})
         )
       )
     ),
-    mo&&React.createElement('div',{id:'menu-mobile',className:'absolute top-16 left-4 right-4 rounded-2xl border border-zinc-800/80 glass p-4 flex flex-col gap-1',style:{maxWidth:'880px',margin:'0 auto'}},
-      lnks.map(l=>React.createElement('a',{key:l.id,href:'#'+l.id,onClick:()=>setMo(false),className:'block px-3 py-3 rounded-xl text-sm text-zinc-300 hover:text-blue-400 hover:bg-zinc-800/50 transition-colors'},l.l))
+    mo&&React.createElement('div',{id:'menu-mobile',className:'absolute top-16 left-4 right-4 rounded-2xl border border-zinc-800/80 glass p-4 flex flex-col gap-1 lg:hidden',style:{maxWidth:'880px',margin:'0 auto'}},
+      lnks.map(l=>React.createElement('a',{key:l.id,href:'#'+l.id,onClick:()=>setMo(false),className:'block px-3 py-3 rounded-xl text-sm text-zinc-300 hover:text-blue-400 hover:bg-zinc-800/50 transition-colors'},l.l)),
+      React.createElement('a',{href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Olá Antônio! Vim pelo site da AM Contábeis e quero conversar.'),target:'_blank',rel:'noopener noreferrer',onClick:()=>setMo(false),className:'btn-navy mt-2 py-3 rounded-full text-sm text-center'},'Falar no WhatsApp')
     )
   )
 }
@@ -761,7 +762,7 @@ function DiagCTA({fat}){
     {l:'100% digital',c:'emerald'},
     {l:'Sem compromisso',c:'navy'},
   ];
-  return React.createElement('section',{className:'py-16 md:py-24 px-4 relative overflow-hidden'},
+  return React.createElement('section',{id:'contato',className:'py-16 md:py-24 px-4 relative overflow-hidden'},
     React.createElement('div',{className:'glow',style:{width:600,height:600,left:'50%',top:'50%',transform:'translate(-50%,-50%)',background:'rgba(59,130,246,0.07)'}}),
     React.createElement('div',{className:'relative z-10 mx-auto text-center',style:{maxWidth:'800px'}},
       React.createElement('p',{className:'text-xs tracking-widest uppercase text-blue-400 mb-4'},'Primeiro passo gratuito'),
@@ -810,7 +811,7 @@ function Footer(){
         React.createElement('div',{},
           React.createElement('p',{className:'text-xs tracking-widest uppercase text-zinc-600 mb-4'},'Acesso rápido'),
           React.createElement('div',{className:'space-y-2'},
-            [['O Problema','dor'],['Calculadora','calc'],['Serviços','svc'],['Quem Sou','antonio'],['Dúvidas','faq']].map(([l,id])=>
+            [['O Problema','dor'],['Calculadora','calc'],['Serviços','svc'],['Quem Sou','antonio'],['Dúvidas','faq'],['Contato','contato']].map(([l,id])=>
               React.createElement('a',{key:id,href:'#'+id,className:'block py-1 text-sm text-zinc-400 hover:text-blue-400 transition-colors'},l)
             )
           )
@@ -887,7 +888,7 @@ function App(){
   },[]);
 
   useEffect(()=>{
-    const ids=['inicio','dor','calc','svc','antonio','faq'];
+    const ids=['inicio','dor','calc','svc','antonio','faq','contato'];
     const obs=new IntersectionObserver(
       e=>e.forEach(en=>{if(en.isIntersecting)setSec(en.target.id)}),
       {threshold:.25}
