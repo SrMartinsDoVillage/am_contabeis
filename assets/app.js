@@ -97,11 +97,11 @@ function WasteCounter({fat}){
     className:'rounded-2xl border p-5 text-center',
     style:{background:'rgba(239,68,68,0.04)',borderColor:'rgba(239,68,68,0.2)'}
   },
-    React.createElement('p',{className:'text-xs tracking-widest uppercase mb-2',style:{color:'rgba(252,100,100,0.6)'}},'Desde que você abriu esta página'),
+    React.createElement('p',{className:'text-xs tracking-widest uppercase mb-2',style:{color:'rgba(252,100,100,0.6)'}},'Diferença estimada entre regimes'),
     React.createElement('div',{className:'font-display font-bold tn waste-anim',style:{fontSize:'2.2rem',color:'#FCA5A5'}},
       '− R$ '+f2(perdido)
     ),
-    React.createElement('p',{className:'text-zinc-600 text-xs mt-1'},'em imposto pago a mais · baseado em faturamento de '+fR(fat)+'/mês')
+    React.createElement('p',{className:'text-zinc-600 text-xs mt-1'},'desde que você abriu esta página · simulação com '+fR(fat)+'/mês')
   )
 }
 
@@ -158,22 +158,22 @@ function Hero({fat,setFat}){
           /* Pain badge */
           React.createElement('div',{
             className:'badge-pulse inline-flex items-center gap-2.5 px-4 py-2 rounded-full border text-sm font-semibold',
-            style:{borderColor:'rgba(239,68,68,0.4)',color:'#FCA5A5',background:'rgba(239,68,68,0.08)'}
+            style:{borderColor:'rgba(59,130,246,0.4)',color:'#93C5FD',background:'rgba(59,130,246,0.08)'}
           },
-            React.createElement('span',{style:{width:7,height:7,borderRadius:'50%',background:'#EF4444',display:'inline-block',flexShrink:0}}),
-            'Empresa pagando imposto errado agora mesmo'
+            React.createElement('span',{style:{width:7,height:7,borderRadius:'50%',background:'#3B82F6',display:'inline-block',flexShrink:0}}),
+            'Diagnóstico gratuito, sem compromisso'
           ),
 
           React.createElement('h1',{className:'font-display font-semibold leading-tight',style:{fontSize:'clamp(2.1rem,5vw,3.6rem)',color:'#F4F7FC'}},
             'Você paga mais imposto ',React.createElement('br'),
-            React.createElement('span',{className:'gt-red italic'},'do que é obrigado.')
+            React.createElement('span',{className:'gt-red italic'},'do que precisa?')
           ),
 
           React.createElement('p',{className:'text-zinc-300 text-lg leading-relaxed',style:{maxWidth:500}},
-            'A maioria das empresas usa o regime tributário errado sem saber. Com ',
+            'Muitas empresas ficam no regime escolhido na abertura e nunca revisam. Com ',
             React.createElement('strong',{className:'text-blue-400'},'R$ ',React.createElement('span',{className:'tn'},f0(fat))),
-            ' de faturamento mensal, a diferença pode ser de ',
-            React.createElement('strong',{className:'text-blue-400 tn'},'R$ '+f0(perda_anual),' por ano'),'.'
+            ' de faturamento por mês, a diferença entre os regimes pode chegar a ',
+            React.createElement('strong',{className:'text-blue-400 tn'},'R$ '+f0(perda_anual),' por ano'),'. Ajuste o valor abaixo e veja o seu caso.'
           ),
 
           /* Slider inline */
@@ -198,12 +198,12 @@ function Hero({fat,setFat}){
           React.createElement('div',{className:'flex flex-wrap gap-3'},
             React.createElement('a',{href:'#calc',className:'btn-navy px-7 py-4 rounded-full text-sm shadow-lg inline-block text-center',
               style:{boxShadow:'0 8px 32px rgba(59,130,246,0.3)'}
-            },'Descobrir quanto estou perdendo →'),
+            },'Ver quanto posso economizar →'),
             React.createElement('a',{
               href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Olá Antônio! Quero entender se estou no regime tributário certo.'),
               target:'_blank',rel:'noopener noreferrer',
               className:'px-7 py-4 rounded-full text-sm border border-zinc-700 text-zinc-300 hover:border-blue-500/40 hover:text-zinc-50 transition-all font-medium'
-            },'Falar agora no WhatsApp')
+            },'Falar com o Antônio')
           )
         ),
 
@@ -213,15 +213,15 @@ function Hero({fat,setFat}){
             className:'rounded-3xl border p-7',
             style:{background:'#0E1527',borderColor:'rgba(239,68,68,0.2)',boxShadow:'0 40px 80px rgba(0,0,0,0.6),inset 0 1px 0 rgba(239,68,68,0.06)'}
           },
-            React.createElement('p',{className:'text-xs tracking-widest uppercase text-zinc-500 mb-5'},'Dinheiro saindo todo mês sem necessidade'),
+            React.createElement('p',{className:'text-xs tracking-widest uppercase text-zinc-500 mb-5'},'Simulação com o seu faturamento'),
 
             /* Perda mensal — grande, vermelho */
             React.createElement('div',{className:'text-center py-6 mb-5 rounded-2xl',style:{background:'rgba(239,68,68,0.06)',border:'1px solid rgba(239,68,68,0.15)'}},
-              React.createElement('p',{className:'text-zinc-500 text-xs mb-2'},'Excesso de imposto · mês atual'),
+              React.createElement('p',{className:'text-zinc-500 text-xs mb-2'},'Diferença estimada por mês'),
               React.createElement('div',{className:'font-display font-bold tn',style:{fontSize:'clamp(2.4rem,5vw,3.5rem)',color:'#FCA5A5'}},
                 perda_mensal>0?'− '+fR(perda_mensal):'—'
               ),
-              React.createElement('p',{className:'text-zinc-600 text-xs mt-2'},'diferença entre regime atual e o mais eficiente')
+              React.createElement('p',{className:'text-zinc-600 text-xs mt-2'},'entre Lucro Presumido e Simples Nacional (serviços)')
             ),
 
             /* Acumulado */
@@ -233,7 +233,7 @@ function Hero({fat,setFat}){
                 )
               ),
               React.createElement('div',{className:'rounded-2xl p-4 text-center',style:{background:'#0A101E',border:'1px solid #1E2A44'}},
-                React.createElement('p',{className:'text-zinc-500 text-xs mb-1'},'Alíquota ideal'),
+                React.createElement('p',{className:'text-zinc-500 text-xs mb-1'},'Alíquota estimada'),
                 React.createElement('div',{className:'font-display font-bold gt tn',style:{fontSize:'clamp(1.15rem,5.2vw,1.6rem)',whiteSpace:'nowrap'}},
                   f1(s.aliq)+'%'
                 )
@@ -245,7 +245,7 @@ function Hero({fat,setFat}){
 
             React.createElement('a',{href:'#calc',className:'btn-navy w-full py-4 rounded-2xl text-sm mt-5 inline-block text-center',
               style:{boxShadow:'0 8px 32px rgba(59,130,246,0.25)'}
-            },'Calcular com meus dados reais →')
+            },'Simular com os meus números →')
           ),
 
           /* Urgência flutuante */
@@ -301,23 +301,23 @@ function Ticker(){
 function DorSection(){
   const cards=[
     {
-      titulo:'Você sabe quanto realmente paga de imposto?',
-      corpo:'A maioria dos empresários só vê o DAS mensal. Mas o custo real inclui INSS patronal, IRPJ, CSLL, PIS, COFINS e ISS — que podem representar mais de 20% do faturamento no regime errado.',
-      cta:'Descobrir minha carga real',
+      titulo:'Você sabe quanto paga de imposto de verdade?',
+      corpo:'Quase todo empresário olha só o DAS. Mas, dependendo do regime, o custo real inclui INSS patronal, IRPJ, CSLL, PIS, COFINS e ISS. Eu calculo o total com os seus números e mostro para onde vai cada real.',
+      cta:'Ver minha carga real de impostos',
     },
     {
-      titulo:'Seu contador some quando você pergunta?',
-      corpo:'Contabilidade boa não é só entregar obrigações em dia. É te ligar no fim do mês dizendo "olha, sua empresa está quase no limite do MEI" ou "mudando o pró-labore você economiza X mil por ano".',
-      cta:'Quero um contador que explica',
+      titulo:'Seu contador só aparece quando tem boleto?',
+      corpo:'Entregar obrigação em dia é o mínimo. Contabilidade boa te avisa antes: "você está perto do limite do MEI" ou "ajustar o pró-labore pode reduzir seu imposto". É assim que eu e minha equipe trabalhamos.',
+      cta:'Quero um contador que me avise antes',
     },
     {
-      titulo:'Medo de fiscalização ou multa?',
-      corpo:'Empresa irregular não é só quem sonega. É quem emite nota sem CNAE correspondente, quem ultrapassou o limite do MEI sem migrar, quem não recolheu INSS sobre o pró-labore. Regularização prévia custa muito menos que autuação.',
-      cta:'Verificar situação fiscal',
+      titulo:'Tem receio de multa ou fiscalização?',
+      corpo:'Irregularidade nem sempre é sonegação. Nota emitida com CNAE errado, MEI que passou do limite sem migrar e pró-labore sem INSS geram multa. Corrigir antes costuma custar bem menos do que ser autuado.',
+      cta:'Checar minha situação fiscal',
     },
     {
-      titulo:'MEI ainda é o certo para você?',
-      corpo:'O MEI tem limite de R$81.000 por ano. Se você está faturando acima de R$5.500/mês, já deve planejar a saída. Esperar o enquadramento automático pode gerar uma conta tributária retroativa para o ano todo.',
+      titulo:'O MEI ainda serve para o seu negócio?',
+      corpo:'O limite do MEI é de R$ 81 mil por ano, cerca de R$ 6.750 por mês. Se você já passa de R$ 5.500 mensais, é hora de planejar a saída. Passou de 20% acima do limite (R$ 97.200)? A cobrança retroage a janeiro.',
       cta:'Verificar meu enquadramento',
     },
   ];
@@ -325,11 +325,11 @@ function DorSection(){
   return React.createElement('section',{id:'dor',className:'py-16 md:py-24 px-4'},
     React.createElement('div',{className:'mx-auto rv',style:{maxWidth:'1200px'}},
       React.createElement('div',{className:'text-center mb-14'},
-        React.createElement('p',{className:'text-xs tracking-widest uppercase text-red-400 mb-3'},'As perguntas que ninguém faz'),
+        React.createElement('p',{className:'text-xs tracking-widest uppercase text-red-400 mb-3'},'Algum destes é o seu caso?'),
         React.createElement('h2',{className:'font-display font-semibold text-zinc-50',style:{fontSize:'clamp(2rem,4vw,3rem)'}},
-          'O que está custando ',React.createElement('span',{className:'gt-red italic'},'caro demais'),' agora'
+          'Quatro situações que custam ',React.createElement('span',{className:'gt-red italic'},'mais do que parecem'),''
         ),
-        React.createElement('p',{className:'text-zinc-400 mt-3 max-w-xl mx-auto'},'Cada uma dessas situações representa dinheiro saindo desnecessariamente.')
+        React.createElement('p',{className:'text-zinc-400 mt-3 max-w-xl mx-auto'},'Se você se identificou com uma delas, vale uma conversa. Ela é gratuita e sem compromisso.')
       ),
 
       React.createElement('div',{className:'grid md:grid-cols-2 gap-5'},
@@ -365,8 +365,8 @@ function MidCTA({fat}){
         style:{background:'linear-gradient(135deg,rgba(59,130,246,0.06),rgba(96,165,250,0.03))',borderColor:'rgba(59,130,246,0.2)',boxShadow:'0 0 80px rgba(59,130,246,0.06)'}
       },
         React.createElement('div',{},
-          React.createElement('p',{className:'text-zinc-500 text-sm mb-1'},'Se enquadra em algum cenário acima?'),
-          React.createElement('h3',{className:'font-display font-semibold text-zinc-50 text-2xl'},'Veja quanto você pode recuperar'),
+          React.createElement('p',{className:'text-zinc-500 text-sm mb-1'},'Algum desses cenários é o seu?'),
+          React.createElement('h3',{className:'font-display font-semibold text-zinc-50 text-2xl'},'Veja quanto você pode economizar'),
           eco>1000&&React.createElement('p',{className:'text-zinc-400 text-sm mt-1'},
             'Com ',React.createElement('span',{className:'text-blue-400 font-semibold tn'},fR(fat)),'/mês, a economia anual estimada é de ',
             React.createElement('span',{className:'text-blue-300 font-bold tn'},fR(eco))
@@ -375,13 +375,13 @@ function MidCTA({fat}){
         React.createElement('div',{className:'flex flex-wrap justify-center gap-3 md:flex-shrink-0'},
           React.createElement('a',{href:'#calc',className:'btn-navy px-6 py-3.5 rounded-full text-sm inline-block text-center',
             style:{boxShadow:'0 8px 24px rgba(59,130,246,0.3)'}
-          },'Usar a calculadora →'),
+          },'Simular minha economia →'),
           React.createElement('a',{
             href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Antônio, me identifiquei com um dos cenários do site. Quero entender se estou pagando imposto a mais.'),
             target:'_blank',rel:'noopener noreferrer',
             className:'px-6 py-3.5 rounded-full text-sm border font-semibold transition-all',
             style:{borderColor:'rgba(37,211,102,0.4)',color:'#86EFAC',background:'rgba(37,211,102,0.05)'}
-          },'WhatsApp direto →')
+          },'Falar com o Antônio →')
         )
       )
     )
@@ -433,11 +433,11 @@ function Calculadora({fat,setFat}){
 
     React.createElement('div',{className:'relative z-10 mx-auto rv',style:{maxWidth:'1200px'}},
       React.createElement('div',{className:'text-center mb-12'},
-        React.createElement('p',{className:'text-xs tracking-widest uppercase text-blue-400 mb-3'},'Calculadora Tributária Real'),
+        React.createElement('p',{className:'text-xs tracking-widest uppercase text-blue-400 mb-3'},'Simulador tributário gratuito'),
         React.createElement('h2',{className:'font-display font-semibold text-zinc-50',style:{fontSize:'clamp(2rem,4vw,3rem)'}},
-          'Quanto você ',React.createElement('span',{className:'gt-h italic'},'realmente'),' deveria pagar'
+          'Veja quanto sua empresa ',React.createElement('span',{className:'gt-h italic'},'pode economizar')
         ),
-        React.createElement('p',{className:'text-zinc-400 mt-3'},'Tabelas oficiais do Simples Nacional 2026 · LC 123/2006 · Resultado em 10 segundos')
+        React.createElement('p',{className:'text-zinc-400 mt-3'},'Mova os controles e veja o resultado na hora · Tabelas oficiais do Simples Nacional · Sem cadastro')
       ),
 
       React.createElement('div',{className:'rounded-3xl border overflow-hidden',style:{background:'#0E1527',borderColor:'rgba(59,130,246,0.15)',boxShadow:'0 40px 100px rgba(0,0,0,0.5)'}},
@@ -577,19 +577,19 @@ function Calculadora({fat,setFat}){
 /* ── SERVIÇOS ── */
 function Servicos(){
   const cards=[
-    {ico:'∫',cor:'navy',titulo:'Fator R & Planejamento Tributário',txt:'Análise do seu regime atual e cálculo do impacto real de cada alternativa. Você recebe os números antes de qualquer decisão.',destaque:'Pode representar economia de R$ 20k–80k/ano'},
-    {ico:'⤴',cor:'emerald',titulo:'MEI → ME sem dor de cabeça',txt:'Monitoramento do limite, planejamento da migração e regularização do desenquadramento antes que vire problema.',destaque:'Evita cobrança tributária retroativa de todo o ano'},
-    {ico:'◈',cor:'navy',titulo:'BPO Financeiro',txt:'Conciliação bancária, fluxo de caixa e indicadores de margem entregues todo mês — para você gerenciar com dados.',destaque:'Você para de tomar decisão no escuro'},
-    {ico:'⊕',cor:'emerald',titulo:'Abertura & Regularização',txt:'Da Junta Comercial ao alvará, passando por Receita Federal e Certificado Digital. Tudo acompanhado.',destaque:'Empresa aberta e regular em 7–15 dias úteis'},
-    {ico:'◷',cor:'navy',titulo:'Departamento Pessoal',txt:'Folha de pagamento, férias, rescisões e eSocial. Conformidade trabalhista sem você precisar entender cada detalhe.',destaque:'Zero risco de passivo trabalhista não provisionado'},
-    {ico:'◎',cor:'emerald',titulo:'Revisão Tributária 5 anos',txt:'Análise dos últimos 5 anos para identificar pagamentos a maior e possibilidade de crédito tributário.',destaque:'Empresas encontram créditos de R$ 5k a R$ 50k'},
+    {ico:'∫',cor:'navy',titulo:'Planejamento tributário e Fator R',txt:'Comparo os regimes com os seus números e mostro o impacto de cada um antes de você decidir qualquer coisa.',destaque:'Decisão com número na mesa, não no palpite'},
+    {ico:'⤴',cor:'emerald',titulo:'MEI para ME sem susto',txt:'Acompanho o seu limite, planejo a migração e regularizo o desenquadramento a tempo.',destaque:'Para o limite do MEI não te pegar de surpresa'},
+    {ico:'◈',cor:'navy',titulo:'BPO Financeiro',txt:'Concilio as contas, organizo o fluxo de caixa e entrego os indicadores de margem todo mês.',destaque:'Você decide com dados, não no escuro'},
+    {ico:'⊕',cor:'emerald',titulo:'Abertura e regularização',txt:'Cuido da Junta Comercial, Receita Federal, alvará e certificado digital. Você acompanha cada etapa pelo WhatsApp.',destaque:'Do zero ao CNPJ ativo, com acompanhamento'},
+    {ico:'◷',cor:'navy',titulo:'Departamento Pessoal',txt:'Folha, férias, rescisões e eSocial em dia, com contadores com CRC ativo assinando tecnicamente.',destaque:'Rotina trabalhista sem você virar especialista'},
+    {ico:'◎',cor:'emerald',titulo:'Revisão tributária de 5 anos',txt:'Reviso até 5 anos de pagamentos para identificar valores recolhidos a maior e ver se há algo a recuperar.',destaque:'Pode revelar crédito que você nem sabia que tinha'},
   ];
   return React.createElement('section',{id:'svc',className:'py-16 md:py-24 px-4'},
     React.createElement('div',{className:'mx-auto rv',style:{maxWidth:'1200px'}},
       React.createElement('div',{className:'text-center mb-14'},
-        React.createElement('p',{className:'text-xs tracking-widest uppercase text-blue-400 mb-3'},'O que entregamos'),
+        React.createElement('p',{className:'text-xs tracking-widest uppercase text-blue-400 mb-3'},'Como eu posso ajudar'),
         React.createElement('h2',{className:'font-display font-semibold text-zinc-50',style:{fontSize:'clamp(2rem,4vw,3rem)'}},
-          'Serviços que ',React.createElement('span',{className:'gt-h italic'},'pagam por si')
+          'Contabilidade que ',React.createElement('span',{className:'gt-h italic'},'trabalha por você')
         )
       ),
       React.createElement('div',{className:'grid md:grid-cols-3 gap-5'},
@@ -611,7 +611,7 @@ function Servicos(){
             target:'_blank',rel:'noopener noreferrer',
             className:'inline-flex items-center gap-1 py-2 text-xs font-semibold transition-colors',
             style:{color:'#60A5FA'}
-          },'Falar sobre isso no WhatsApp →')
+          },'Quero saber mais →')
         ))
       )
     )
@@ -669,10 +669,10 @@ function Antonio(){
             'Você fala com quem ',React.createElement('span',{className:'gt-h italic'},'resolve')
           ),
           React.createElement('p',{className:'text-zinc-400 leading-relaxed'},
-            'Antônio Marcos é assessor empresarial e contábil, procurador de 15 CNPJs ativos, e conta com 3 contadores com CRC ativo que assinam tecnicamente pelos trabalhos. Trabalha com clínicas, comércio e prestadores de serviço em BH e em todo o Brasil.'
+            'Sou o Antônio, assessor empresarial e contábil. Cuido de 15 CNPJs ativos e trabalho com 3 contadores com CRC ativo, que assinam tecnicamente pelos trabalhos. Atendo clínicas, comércio e prestadores de serviço em BH e em todo o Brasil.'
           ),
           React.createElement('p',{className:'text-zinc-400 leading-relaxed'},
-            'Sem secretária, sem redirecionamento. Você manda mensagem, o Antônio responde. A análise é feita com os seus números, não com uma estimativa genérica.'
+            'Sem secretária e sem fila de atendimento. Você manda mensagem e eu respondo. A análise usa os seus números, não uma estimativa genérica.'
           ),
           React.createElement('div',{className:'grid grid-cols-3 gap-4 py-4'},
             [
@@ -698,12 +698,12 @@ function Antonio(){
 
 /* ── FAQ ── */
 const FAQS=[
-  {q:'Quanto custa a consultoria inicial?',a:'A conversa inicial é gratuita. Você me conta sua situação, eu analiso e te digo se consigo gerar benefício real. Se a conta fechar, a gente fala de honorários. Não tenho interesse em assinar contrato que não valha a pena para você.'},
-  {q:'Quanto tempo demora para mudar o regime tributário?',a:'A análise levo em torno de 2-3 dias úteis. A mudança de regime em si segue os prazos da Receita Federal: o enquadramento no Simples Nacional tem janelas específicas (janeiro, ou no início da atividade). Por isso planejamento antecipado é importante — deixar para janeiro pode custar meses de tributação errada.'},
-  {q:'Vale a pena trocar de contador se o atual entrega tudo em dia?',a:'Entregar obrigações em dia é o mínimo. Um contador que agrega valor te avisa antes de você ultrapassar o limite do MEI, calcula o impacto do Fator R na sua empresa, e identifica créditos tributários. Se o seu atual não faz isso, você está pagando pelo mínimo.'},
-  {q:'O que é o Fator R e por que importa?',a:'É a relação entre sua folha de pagamento (incluindo pró-labore) e o faturamento nos últimos 12 meses. Para serviços intelectuais, quando ele atinge 28%, a empresa migra do Anexo V (15,5% na 1ª faixa) para o Anexo III (6,0%). Essa diferença de 9,5 pontos percentuais representa dezenas de milhares de reais por ano para muitas empresas.'},
-  {q:'Atende fora de Belo Horizonte?',a:'Sim. 100% digital. Clientes em todo o Brasil. A distância não muda nada no resultado.'},
-  {q:'Preciso ter CNPJ para contratar?',a:'Não. Atendo quem está pensando em abrir empresa, profissionais autônomos que querem formalizar e donos de empresas já existentes. Cada momento tem uma estratégia diferente.'},
+  {q:'O diagnóstico inicial tem custo?',a:'Não. Você me envia seus dados básicos, eu analiso e digo se consigo gerar benefício real. Só se fizer sentido para você a gente conversa sobre honorários. Se não houver ganho, eu falo com todas as letras. Não tenho interesse em contrato que não valha a pena para você.'},
+  {q:'Quanto tempo leva para mudar o regime tributário?',a:'A análise leva em média 2 a 3 dias úteis. A mudança em si segue os prazos da Receita Federal: o enquadramento no Simples Nacional tem janelas específicas (janeiro, ou no início da atividade). Por isso, quanto antes a gente olhar, melhor: deixar para janeiro pode significar meses pagando mais imposto.'},
+  {q:'Meu contador entrega tudo em dia. Vale trocar?',a:'Entregar em dia é o mínimo. Um bom contador te avisa antes de você ultrapassar o limite do MEI, calcula o impacto do Fator R e procura créditos tributários. Se o seu não faz isso, você está pagando só pelo básico. A conversa comigo não custa nada e você compara.'},
+  {q:'O que é o Fator R e por que ele importa?',a:'É a relação entre a sua folha (incluindo pró-labore) e o faturamento dos últimos 12 meses. Para serviços intelectuais, quando ele chega a 28%, a empresa passa do Anexo V (15,5% na 1ª faixa) para o Anexo III (6,0%). Essa diferença de 9,5 pontos percentuais pode pesar muito no caixa ao longo do ano.'},
+  {q:'Vocês atendem fora de Belo Horizonte?',a:'Sim. O atendimento é 100% digital e atendo clientes em todo o Brasil. A distância não muda o resultado.'},
+  {q:'Preciso ter CNPJ para falar com você?',a:'Não. Atendo quem está pensando em abrir empresa, autônomos que querem se formalizar e donos de empresas já abertas. Cada momento pede uma estratégia diferente.'},
 ];
 
 function FAQ(){
