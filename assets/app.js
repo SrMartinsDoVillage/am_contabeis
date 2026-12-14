@@ -82,29 +82,6 @@ function UrgencyStrip(){
   )
 }
 
-/* ── WASTE COUNTER ── */
-function WasteCounter({fat}){
-  const [secs,setSecs]=useState(0);
-  useEffect(()=>{
-    const t=setInterval(()=>setSecs(s=>s+1),1000);
-    return()=>clearInterval(t);
-  },[]);
-  const p=presumido(fat,fat*.3,'int');
-  const s=simples(fat,fat*.3,'int');
-  const perSec=(p.val-s.val)/(30*24*3600);
-  const perdido=perSec*secs;
-  return React.createElement('div',{
-    className:'rounded-2xl border p-5 text-center',
-    style:{background:'rgba(239,68,68,0.04)',borderColor:'rgba(239,68,68,0.2)'}
-  },
-    React.createElement('p',{className:'text-xs tracking-widest uppercase mb-2',style:{color:'rgba(252,100,100,0.6)'}},'Diferença estimada entre regimes'),
-    React.createElement('div',{className:'font-display font-bold tn waste-anim',style:{fontSize:'2.2rem',color:'#FCA5A5'}},
-      '− R$ '+f2(perdido)
-    ),
-    React.createElement('p',{className:'text-zinc-600 text-xs mt-1'},'desde que você abriu esta página · simulação com '+fR(fat)+'/mês')
-  )
-}
-
 /* ── NAVBAR ── */
 function Nav({sec}){
   const [sc,setSc]=useState(false);
@@ -172,8 +149,8 @@ function Hero({fat,setFat}){
           React.createElement('p',{className:'text-zinc-300 text-lg leading-relaxed',style:{maxWidth:500}},
             'Muitas empresas ficam no regime escolhido na abertura e nunca revisam. Com ',
             React.createElement('strong',{className:'text-blue-400'},'R$ ',React.createElement('span',{className:'tn'},f0(fat))),
-            ' de faturamento por mês, a diferença entre os regimes pode chegar a ',
-            React.createElement('strong',{className:'text-blue-400 tn'},'R$ '+f0(perda_anual),' por ano'),'. Ajuste o valor abaixo e veja o seu caso.'
+            ' de faturamento por mês, a diferença entre Lucro Presumido e Simples Nacional pode chegar a ',
+            React.createElement('strong',{className:'text-blue-400 tn'},'R$ '+f0(perda_anual),' por ano'),'. Ajuste o valor e simule.'
           ),
 
           /* Slider inline */
@@ -193,8 +170,6 @@ function Hero({fat,setFat}){
             )
           ),
 
-          React.createElement(WasteCounter,{fat}),
-
           React.createElement('div',{className:'flex flex-wrap gap-3'},
             React.createElement('a',{href:'#calc',className:'btn-navy px-7 py-4 rounded-full text-sm shadow-lg inline-block text-center',
               style:{boxShadow:'0 8px 32px rgba(59,130,246,0.3)'}
@@ -204,6 +179,15 @@ function Hero({fat,setFat}){
               target:'_blank',rel:'noopener noreferrer',
               className:'px-7 py-4 rounded-full text-sm border border-zinc-700 text-zinc-300 hover:border-blue-500/40 hover:text-zinc-50 transition-all font-medium'
             },'Falar com o Antônio')
+          ),
+
+          React.createElement('ul',{className:'flex flex-wrap gap-x-5 gap-y-2 text-xs text-zinc-400',style:{listStyle:'none',padding:0}},
+            ['3 contadores com CRC ativo','15+ CNPJs sob gestão','Atendimento direto'].map(t=>
+              React.createElement('li',{key:t,className:'inline-flex items-center gap-1.5'},
+                React.createElement('svg',{width:14,height:14,viewBox:'0 0 24 24',fill:'none',stroke:'#60A5FA',strokeWidth:3,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':'true'},React.createElement('path',{d:'M5 13l4 4L19 7'})),
+                t
+              )
+            )
           )
         ),
 
@@ -246,15 +230,6 @@ function Hero({fat,setFat}){
             React.createElement('a',{href:'#calc',className:'btn-navy w-full py-4 rounded-2xl text-sm mt-5 inline-block text-center',
               style:{boxShadow:'0 8px 32px rgba(59,130,246,0.25)'}
             },'Simular com os meus números →')
-          ),
-
-          /* Urgência flutuante */
-          React.createElement('div',{
-            className:'absolute -bottom-5 -right-3 glass rounded-2xl px-4 py-3 border',
-            style:{borderColor:'rgba(239,68,68,0.3)'}
-          },
-            React.createElement('p',{className:'text-xs text-zinc-500'},'Vencimento DAS'),
-            React.createElement('p',{className:'text-sm font-bold',style:{color:'#FCA5A5'}},'Todo dia 20')
           )
         )
       )
@@ -565,7 +540,7 @@ function Calculadora({fat,setFat}){
               style:{boxShadow:'0 8px 40px rgba(59,130,246,0.3)'}
             },
               React.createElement('svg',{width:18,height:18,viewBox:'0 0 24 24',fill:'currentColor',className:'flex-shrink-0','aria-hidden':'true'},React.createElement('path',{d:WA_D})),
-              'Receber estudo tributário gratuito no WhatsApp'
+              'Receber meu estudo gratuito no WhatsApp'
             )
           )
         )
@@ -594,7 +569,7 @@ function Servicos(){
       ),
       React.createElement('div',{className:'grid md:grid-cols-3 gap-5'},
         cards.map((c,i)=>React.createElement('div',{key:i,
-          className:'rounded-3xl border p-7 hover:border-blue-500/25 transition-all duration-300 group',
+          className:'rounded-3xl border p-6 md:p-7 hover:border-blue-500/25 transition-all duration-300 group flex flex-col',
           style:{background:'#0E1527',borderColor:'#1E2A44'}
         },
           React.createElement('div',{className:'w-10 h-10 rounded-xl mb-5 flex items-center justify-center text-lg',
@@ -603,15 +578,41 @@ function Servicos(){
           React.createElement('h3',{className:'font-display font-semibold text-zinc-50 text-xl mb-3 group-hover:text-blue-300 transition-colors'},c.titulo),
           React.createElement('p',{className:'text-zinc-400 text-sm leading-relaxed mb-4'},c.txt),
           c.destaque&&React.createElement('div',{
-            className:'rounded-xl px-3 py-2 mb-4 text-xs font-semibold',
+            className:'rounded-xl px-3 py-2 mb-4 mt-auto text-xs font-semibold',
             style:{background:c.cor==='navy'?'rgba(59,130,246,0.07)':'rgba(16,185,129,0.07)',color:c.cor==='navy'?'#93C5FD':'#6EE7B7',border:'1px solid '+(c.cor==='navy'?'rgba(59,130,246,0.15)':'rgba(16,185,129,0.15)')}
           },'↳ ',c.destaque),
           React.createElement('a',{
             href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Olá Antônio! Tenho interesse no serviço: '+c.titulo+'. Quero entender como funciona.'),
             target:'_blank',rel:'noopener noreferrer',
-            className:'inline-flex items-center gap-1 py-2 text-xs font-semibold transition-colors',
+            className:'inline-flex items-center gap-1 py-2 text-xs font-semibold transition-colors self-start',
             style:{color:'#60A5FA'}
           },'Quero saber mais →')
+        ))
+      )
+    )
+  )
+}
+
+/* ── COMO FUNCIONA ── */
+function Processo(){
+  const passos=[
+    {n:'01',t:'Você me chama no WhatsApp',d:'Manda seu faturamento, a atividade da empresa e o regime atual. Leva poucos minutos e não precisa de documentos nessa etapa.'},
+    {n:'02',t:'Eu analiso os seus números',d:'Em 2 a 3 dias úteis você recebe o comparativo entre os regimes, com as contas abertas para você conferir.'},
+    {n:'03',t:'Você decide, sem pressão',d:'Se houver ganho real, a gente conversa sobre honorários. Se não houver, eu te digo e você não paga nada.'},
+  ];
+  return React.createElement('section',{id:'como',className:'py-16 md:py-24 px-4'},
+    React.createElement('div',{className:'mx-auto rv',style:{maxWidth:'1100px'}},
+      React.createElement('div',{className:'text-center mb-12'},
+        React.createElement('p',{className:'text-xs tracking-widest uppercase text-blue-400 mb-3'},'Como funciona'),
+        React.createElement('h2',{className:'font-display font-semibold text-zinc-50',style:{fontSize:'clamp(2rem,4vw,3rem)'}},
+          'Três passos, ',React.createElement('span',{className:'gt-h italic'},'nenhum risco')
+        )
+      ),
+      React.createElement('ol',{className:'grid md:grid-cols-3 gap-5',style:{listStyle:'none',padding:0,margin:0}},
+        passos.map(p=>React.createElement('li',{key:p.n,className:'rounded-3xl border p-7',style:{background:'#0E1527',borderColor:'#1E2A44'}},
+          React.createElement('div',{className:'w-11 h-11 rounded-full mb-5 flex items-center justify-center font-display font-bold text-lg','aria-hidden':'true',style:{background:'linear-gradient(135deg,#2563EB,#1E40AF)',color:'#fff'}},p.n),
+          React.createElement('h3',{className:'font-display font-semibold text-zinc-50 text-xl mb-2'},p.t),
+          React.createElement('p',{className:'text-zinc-400 text-sm leading-relaxed'},p.d)
         ))
       )
     )
@@ -676,9 +677,9 @@ function Antonio(){
           ),
           React.createElement('div',{className:'grid grid-cols-3 gap-4 py-4'},
             [
-              {n:'15+',l:'CNPJs em carteira'},
+              {n:'15+',l:'CNPJs sob gestão'},
+              {n:'3',l:'Contadores com CRC ativo'},
               {n:'100%',l:'Atendimento direto'},
-              {n:'BH-MG',l:'Base, todo Brasil'},
             ].map(p=>React.createElement('div',{key:p.n,className:'text-center'},
               React.createElement('div',{className:'font-display font-bold gt text-2xl'},p.n),
               React.createElement('p',{className:'text-zinc-500 text-xs mt-1'},p.l)
@@ -732,20 +733,6 @@ function FAQ(){
             React.createElement('p',{className:'px-6 pb-5 text-sm text-zinc-400 leading-relaxed'},f.a)
           )
         ))
-      ),
-      /* Final CTA */
-      React.createElement('div',{
-        className:'mt-12 rounded-3xl border p-8 text-center',
-        style:{background:'rgba(59,130,246,0.03)',borderColor:'rgba(59,130,246,0.2)'}
-      },
-        React.createElement('h3',{className:'font-display font-semibold text-zinc-50 text-2xl mb-3'},'Sua pergunta não está aqui?'),
-        React.createElement('p',{className:'text-zinc-400 text-sm mb-6'},'Manda no WhatsApp. Respondo em até 1 hora em dias úteis.'),
-        React.createElement('a',{
-          href:'https://api.whatsapp.com/send?phone=5531971743868&text='+encodeURIComponent('Olá Antônio! Tenho uma dúvida sobre contabilidade para a minha empresa.'),
-          target:'_blank',rel:'noopener noreferrer',
-          className:'btn-navy inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm',
-          style:{boxShadow:'0 8px 32px rgba(59,130,246,0.25)'}
-        },'Perguntar no WhatsApp →')
       )
     )
   )
@@ -766,7 +753,7 @@ function DiagCTA({fat}){
     React.createElement('div',{className:'glow',style:{width:600,height:600,left:'50%',top:'50%',transform:'translate(-50%,-50%)',background:'rgba(59,130,246,0.07)'}}),
     React.createElement('div',{className:'relative z-10 mx-auto text-center',style:{maxWidth:'800px'}},
       React.createElement('p',{className:'text-xs tracking-widest uppercase text-blue-400 mb-4'},'Primeiro passo gratuito'),
-      React.createElement('h2',{className:'font-display font-semibold text-zinc-50 mb-4',style:{fontSize:'clamp(2.2rem,5vw,3.5rem)'}},
+      React.createElement('h2',{className:'font-display font-semibold text-zinc-50 mb-4 leading-tight',style:{fontSize:'clamp(2.2rem,5vw,3.5rem)'}},
         'Diagnóstico tributário ',React.createElement('br',{}),React.createElement('span',{className:'gt-h italic'},'sem custo')
       ),
       React.createElement('p',{className:'text-zinc-400 text-lg mb-3 max-w-xl mx-auto leading-relaxed'},
@@ -805,7 +792,7 @@ function Footer(){
             React.createElement('div',{className:'w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold',style:{background:'linear-gradient(135deg,#2563EB,#1E40AF)',color:'#fff'}},'AM'),
             React.createElement('span',{className:'font-display font-semibold text-zinc-50 text-lg'},'Contábeis')
           ),
-          React.createElement('p',{className:'text-zinc-500 text-sm leading-relaxed'},'Engenharia tributária para pequenas e médias empresas. Belo Horizonte · MG · Todo o Brasil.'),
+          React.createElement('p',{className:'text-zinc-500 text-sm leading-relaxed'},'Planejamento tributário e contabilidade consultiva para pequenas e médias empresas. Belo Horizonte · MG · Todo o Brasil.'),
           React.createElement('p',{className:'text-zinc-600 text-xs mt-3'},'amintegratedsolutions2@gmail.com')
         ),
         React.createElement('div',{},
@@ -827,7 +814,7 @@ function Footer(){
           },'Iniciar conversa')
         )
       ),
-      React.createElement('div',{className:'pt-6 border-t flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-600',style:{borderColor:'#16203A'}},
+      React.createElement('div',{className:'pt-6 border-t flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-600 md:pr-20',style:{borderColor:'#16203A'}},
         React.createElement('p',{},'© 2026 AM Contábeis · Belo Horizonte, MG'),
         React.createElement('p',{},'Conteúdo informativo. Não substitui parecer técnico.')
       )
@@ -917,9 +904,10 @@ function App(){
       React.createElement(MidCTA,{fat}),
       React.createElement(Calculadora,{fat,setFat}),
       React.createElement(Servicos),
-      React.createElement(DiagCTA,{fat}),
+      React.createElement(Processo),
       React.createElement(Antonio),
       React.createElement(FAQ),
+      React.createElement(DiagCTA,{fat}),
       React.createElement(Footer)
     ),
     React.createElement(FloatingWA)

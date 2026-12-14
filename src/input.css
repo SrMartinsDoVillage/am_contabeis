@@ -7,18 +7,18 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/eb-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/eb-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/eb-garamond-latin-600-italic.woff2) format('woff2')}
 
 /* ── Base ── */
 :root{--bg:#07080F;--surf:#0D1120;--bord:#1E2D4A;--navy-a:#3B82F6;--navy-b:#2563EB;--navy-c:#1D4ED8;--em:#10B981;--red:#EF4444;color-scheme:dark}
 html{scroll-behavior:smooth;scroll-padding-top:4rem}
 html,body{background:var(--bg);color:#E8EDF5;font-family:'Inter',system-ui,sans-serif;margin:0;padding:0}
 body{overflow-x:clip}
-/* algarismos alinhados na fonte de títulos (o padrão da Cormorant é estilo antigo, que dificulta ler valores em R$) */
+/* algarismos alinhados na fonte de títulos (algumas fontes serifadas usam estilo antigo, que dificulta ler valores em R$) */
 .font-display{font-feature-settings:'lnum' 1}
 
 /* foco visível para quem navega pelo teclado */
@@ -29,6 +29,7 @@ body{overflow-x:clip}
 /* gradient text */
 .gt{background:linear-gradient(to bottom,#60A5FA,#2563EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .gt-h{background:linear-gradient(to right,#93C5FD,#3B82F6,#1D4ED8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gt-h,.gt-red{padding-right:.15em;margin-right:-.15em}
 .gt-red{background:linear-gradient(to right,#EF4444,#DC2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 
 /* glow */

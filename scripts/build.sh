@@ -13,6 +13,6 @@ for w in 400 500 600 700; do
   cp "node_modules/@fontsource/inter/files/inter-latin-${w}-normal.woff2" assets/fonts/
 done
 for f in 400-normal 600-normal 700-normal 400-italic 600-italic; do
-  cp "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-${f}.woff2" assets/fonts/
+  cp "node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-${f}.woff2" assets/fonts/
 done
 echo "build ok"
