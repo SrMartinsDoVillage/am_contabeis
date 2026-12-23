@@ -15,6 +15,15 @@
         Você manda faturamento aproximado, atividade e regime atual. Em 2 a 3 dias úteis devolvemos a análise aberta para você conferir.
       </p>
 
+      <div class="contato-temas" role="group" aria-label="Selecionar assunto do contato" data-revela="sobe">
+        <button type="button" class="contato-tema" data-assunto-chip="Planejamento Tributário e Fator R" aria-pressed="false">Planejamento Tributário</button>
+        <button type="button" class="contato-tema" data-assunto-chip="Migração de MEI para ME" aria-pressed="false">MEI para ME</button>
+        <button type="button" class="contato-tema" data-assunto-chip="BPO Financeiro e Margem" aria-pressed="false">BPO Financeiro</button>
+        <button type="button" class="contato-tema" data-assunto-chip="Abertura e Regularização de Empresa" aria-pressed="false">Abertura e Regularização</button>
+        <button type="button" class="contato-tema" data-assunto-chip="Departamento Pessoal e eSocial" aria-pressed="false">Departamento Pessoal</button>
+        <button type="button" class="contato-tema" data-assunto-chip="Revisão Tributária de 5 Anos" aria-pressed="false">Revisão de 5 Anos</button>
+      </div>
+
       <div class="contato-assunto" hidden data-assunto-box>
         <span class="contato-assunto-texto">Assunto: <strong data-assunto-nome></strong></span>
         <button type="button" class="contato-assunto-limpar" aria-label="Remover assunto selecionado" data-assunto-limpar>×</button>
@@ -37,32 +46,44 @@
           <span class="seta-redonda" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><use href="#ico-seta"/></svg></span>
         </a>
 
-        <a
-          class="contato-caminho cartao-clicavel"
-          style="--filho-i:1"
-          href="tel:+5531971743868"
-        >
-          <span class="contato-caminho-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#ico-tel"/></svg></span>
-          <span class="contato-caminho-corpo">
-            <strong>Telefone</strong>
-            <span class="tn">(31) 97174-3868</span>
-          </span>
-          <span class="seta-redonda" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><use href="#ico-seta"/></svg></span>
-        </a>
+        <div class="contato-caminho contato-caminho-dividido" style="--filho-i:1">
+          <a class="contato-caminho-link cartao-clicavel" href="tel:+5531971743868">
+            <span class="contato-caminho-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#ico-tel"/></svg></span>
+            <span class="contato-caminho-corpo">
+              <strong>Telefone</strong>
+              <span class="tn">(31) 97174-3868</span>
+            </span>
+            <span class="seta-redonda" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><use href="#ico-seta"/></svg></span>
+          </a>
+          <button type="button" class="contato-copiar" data-copiar="(31) 97174-3868" aria-label="Copiar telefone (31) 97174-3868">Copiar</button>
+        </div>
 
+        <div class="contato-caminho contato-caminho-dividido" style="--filho-i:2">
+          <a
+            class="contato-caminho-link cartao-clicavel"
+            href="mailto:eusouanton@gmail.com?subject=Contato%20pelo%20site%20AM%20Cont%C3%A1beis"
+            data-contato-email
+          >
+            <span class="contato-caminho-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#ico-mail"/></svg></span>
+            <span class="contato-caminho-corpo">
+              <strong>E-mail</strong>
+              <span>eusouanton@gmail.com</span>
+            </span>
+            <span class="seta-redonda" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><use href="#ico-seta"/></svg></span>
+          </a>
+          <button type="button" class="contato-copiar" data-copiar="eusouanton@gmail.com" aria-label="Copiar e-mail eusouanton@gmail.com">Copiar</button>
+        </div>
+      </div>
+
+      <div class="contato-retorno" role="status" aria-live="polite" hidden data-contato-retorno>
+        <span data-contato-retorno-texto></span>
         <a
-          class="contato-caminho cartao-clicavel"
-          style="--filho-i:2"
-          href="mailto:amintegratedsolutions2@gmail.com?subject=Contato%20pelo%20site%20AM%20Cont%C3%A1beis"
-          data-contato-email
-        >
-          <span class="contato-caminho-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#ico-mail"/></svg></span>
-          <span class="contato-caminho-corpo">
-            <strong>E-mail</strong>
-            <span>amintegratedsolutions2@gmail.com</span>
-          </span>
-          <span class="seta-redonda" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><use href="#ico-seta"/></svg></span>
-        </a>
+          class="contato-gmail-link"
+          href="https://mail.google.com/mail/?view=cm&to=eusouanton@gmail.com&su=Contato%20pelo%20site%20AM%20Cont%C3%A1beis"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-contato-gmail
+        >Abrir no Gmail →</a>
       </div>
 
       <div class="contato-garantias" data-revela="sobe">

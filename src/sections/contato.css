@@ -1,4 +1,4 @@
-/* 08 — Contato: 3 caminhos + pill de assunto + foto em bandeira + cartão de endereço e mapa SVG */
+/* 08 — Contato: 3 caminhos + seletor de assunto + copiar/Gmail + foto em bandeira e mapa SVG */
 .contato-secao {
   z-index: 3;
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.36);
@@ -15,7 +15,38 @@
 
 .contato-texto {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.35rem;
+}
+
+.contato-temas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.contato-tema {
+  min-height: 36px;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--linha);
+  background: var(--papel-2);
+  color: var(--apoio);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background-color 0.25s var(--vai), border-color 0.25s var(--vai), color 0.25s var(--vai);
+}
+
+.contato-tema.ativo {
+  background: var(--noite);
+  border-color: var(--noite);
+  color: var(--claro);
+}
+
+@media (hover: hover) {
+  .contato-tema:not(.ativo):hover {
+    border-color: var(--metal-escuro);
+    color: var(--tinta);
+  }
 }
 
 .contato-assunto {
@@ -63,6 +94,43 @@
   background: var(--papel-2);
   text-decoration: none;
   transition: transform 0.35s var(--sai), border-color 0.28s var(--vai), background-color 0.28s var(--vai);
+}
+
+.contato-caminho-dividido {
+  padding: 0.45rem 0.9rem 0.45rem 0.55rem;
+  gap: 0.65rem;
+}
+
+.contato-caminho-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.65rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.contato-copiar {
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--linha);
+  background: var(--papel);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tinta);
+  flex-shrink: 0;
+  transition: background-color 0.22s var(--vai), border-color 0.22s var(--vai), color 0.22s var(--vai);
+}
+
+@media (hover: hover) {
+  .contato-copiar:hover {
+    background: var(--metal);
+    border-color: var(--metal);
+    color: var(--noite);
+  }
 }
 
 .contato-caminho-destaque {
@@ -122,6 +190,32 @@
     transform: translateY(-5px);
     border-color: var(--metal-escuro);
   }
+}
+
+.contato-retorno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.85rem;
+  background: var(--papel-3);
+  border-left: 2px solid var(--metal-escuro);
+  font-size: 0.85rem;
+  color: var(--tinta);
+}
+
+.contato-retorno[hidden] {
+  display: none;
+}
+
+.contato-gmail-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--metal-escuro);
+  white-space: nowrap;
 }
 
 .contato-garantias {
@@ -274,6 +368,19 @@
   }
   .contato-mapa {
     max-width: 18rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .contato-caminho-dividido {
+    flex-wrap: wrap;
+    padding: 0.45rem 0.75rem 0.75rem 0.45rem;
+  }
+  .contato-caminho-link {
+    width: 100%;
+  }
+  .contato-copiar {
+    margin-left: 3.65rem;
   }
 }
 
