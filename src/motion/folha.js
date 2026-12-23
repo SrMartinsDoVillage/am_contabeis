@@ -278,6 +278,7 @@ export function iniciarFolha({ definirAssunto }) {
   btnFecharPainel?.addEventListener('click', () => fecharDialogComTransicao(painel));
   btnCtaPainel?.addEventListener('click', async () => {
     await fecharDialogComTransicao(painel);
+    pausarRolagem(false);
     if (assuntoAtual) definirAssunto?.(assuntoAtual);
     irPara('#contato');
   });

@@ -40,7 +40,8 @@ export function iniciarRevela() {
   const obs = new IntersectionObserver(
     (entradas) => {
       for (const e of entradas) {
-        if (!e.isIntersecting) continue;
+        const naTela = e.isIntersecting || e.boundingClientRect.top <= window.innerHeight * 0.91;
+        if (!naTela) continue;
         revelar(e.target);
         obs.unobserve(e.target);
       }
@@ -49,4 +50,21 @@ export function iniciarRevela() {
   );
 
   for (const el of alvos) obs.observe(el);
+
+  /* Garante revelação em saltos rápidos de âncora sem depender apenas do observador */
+  let rafCheck = 0;
+  const conferirVisiveis = () => {
+    rafCheck = 0;
+    const limite = window.innerHeight * 0.91;
+    for (const el of alvos) {
+      if (el.classList.contains('entrou')) continue;
+      if (el.getBoundingClientRect().top <= limite) {
+        revelar(el);
+        obs.unobserve(el);
+      }
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (!rafCheck) rafCheck = requestAnimationFrame(conferirVisiveis);
+  }, { passive: true });
 }

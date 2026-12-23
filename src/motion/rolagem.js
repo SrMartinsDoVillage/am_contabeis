@@ -44,7 +44,8 @@ export function irPara(alvo) {
   const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (lenis && !reduz) {
-    lenis.scrollTo(el, { offset: 0 });
+    lenis.start();
+    lenis.scrollTo(el, { offset: 0, force: true });
   } else {
     el.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'start' });
   }

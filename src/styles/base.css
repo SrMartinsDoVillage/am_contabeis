@@ -22,6 +22,11 @@ body {
   overflow-x: clip;
 }
 
+main {
+  position: relative;
+  z-index: 2;
+}
+
 img,
 svg {
   display: block;
@@ -267,11 +272,17 @@ html.js [data-revela].entrou {
   transform: translate3d(0, 0, 0);
 }
 
-/* Máscara de abertura para fotos */
+/* Máscara de abertura para fotos (aplicada no picture/img interno para o observador medir a caixa inteira) */
 .foto-quadro {
   position: relative;
   overflow: hidden;
   background: var(--noite-2);
+}
+
+.foto-quadro picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .foto-quadro img {
@@ -282,6 +293,10 @@ html.js [data-revela].entrou {
 
 html.js [data-revela='foto'] {
   opacity: 1;
+}
+
+html.js [data-revela='foto'] > picture,
+html.js [data-revela='foto'] > img {
   clip-path: inset(100% 0 0 0);
   transition: clip-path 1.25s var(--sai);
 }
@@ -291,7 +306,8 @@ html.js [data-revela='foto'] img {
   transition: transform 1.35s var(--sai);
 }
 
-html.js [data-revela='foto'].entrou {
+html.js [data-revela='foto'].entrou > picture,
+html.js [data-revela='foto'].entrou > img {
   clip-path: inset(0 0 0 0);
 }
 
@@ -299,10 +315,12 @@ html.js [data-revela='foto'].entrou img {
   transform: scale(1.07) translate3d(0, var(--paralaxe-y, 0%), 0);
 }
 
-/* Título por linhas dentro de máscara */
+/* Título por linhas dentro de máscara (folga superior evita corte em acentos maiúsculos) */
 .linha-mascara {
   display: block;
   overflow: hidden;
+  padding-top: 0.14em;
+  margin-top: -0.14em;
 }
 
 .linha-conteudo {
@@ -342,7 +360,8 @@ html.js [data-revela='grupo'].entrou > * {
 
 @media (prefers-reduced-motion: reduce) {
   html.js [data-revela],
-  html.js [data-revela='foto'],
+  html.js [data-revela='foto'] > picture,
+  html.js [data-revela='foto'] > img,
   html.js [data-revela='linhas'] .linha-conteudo,
   html.js [data-revela='grupo'] > * {
     opacity: 1 !important;

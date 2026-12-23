@@ -79,6 +79,7 @@ export function iniciarHero({ abrirArea }) {
   let inicioCiclo = performance.now();
   let decorridoPausa = 0;
   let rafId = 0;
+  let retratoTimer = 0;
 
   const trocarFrase = (texto) => {
     if (!palco) return;
@@ -120,8 +121,9 @@ export function iniciarHero({ abrirArea }) {
 
     if (nomeEl && nomeEl.textContent !== item.nome) {
       if (retratoEl) {
+        clearTimeout(retratoTimer);
         retratoEl.style.opacity = '0.25';
-        setTimeout(() => {
+        retratoTimer = setTimeout(() => {
           retratoEl.src = item.retrato;
           retratoEl.alt = item.nome;
           retratoEl.style.opacity = '1';
