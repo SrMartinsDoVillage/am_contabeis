@@ -14,7 +14,7 @@ const AREAS_DETALHE = {
       'Mapeamento de impactos da transição tributária (IBS e CBS) no seu ramo',
       'Memória de cálculo entregue aberta para conferência sem compromisso',
     ],
-    responsavel: 'Antônio Marcos · Assessoria empresarial e contábil (com 3 CRCs ativos na retaguarda)',
+    responsavel: 'Antônio Marcos · Assessoria empresarial e contábil',
   },
   mei: {
     rotulo: 'Área de atuação · 02',
@@ -42,7 +42,7 @@ const AREAS_DETALHE = {
       'Relatórios objetivos em linguagem simples, sem planilhas confusas',
       'Integração limpa dos documentos financeiros com o fechamento contábil',
     ],
-    responsavel: 'Equipe Técnica CRC · 3 contadores com CRC ativo',
+    responsavel: 'Adriana Souza Contabilidade · Retaguarda técnica e contábil',
   },
   abertura: {
     rotulo: 'Área de atuação · 04',
@@ -62,7 +62,7 @@ const AREAS_DETALHE = {
     rotulo: 'Área de atuação · 05',
     titulo: 'Departamento Pessoal',
     assunto: 'Departamento Pessoal e eSocial',
-    resumo: 'Folha, pró-labore, férias, rescisões e eSocial em dia, com assinatura técnica de contadores com CRC ativo.',
+    resumo: 'Folha, pró-labore, férias, rescisões e eSocial em dia, com responsabilidade técnica contábil.',
     itens: [
       'Folha mensal de pagamento, recibos de pró-labore e guias de INSS e FGTS',
       'Admissões, programação de férias, 13º salário e cálculos rescisórios',
@@ -70,7 +70,7 @@ const AREAS_DETALHE = {
       'Ajuste técnico do pró-labore em sintonia com a meta de 28% do Fator R',
       'Acompanhamento de rotina trabalhista sem linguagem obscura',
     ],
-    responsavel: 'Equipe Técnica CRC · 3 contadores com CRC ativo',
+    responsavel: 'Adriana Souza Contabilidade · Retaguarda técnica e contábil',
   },
   revisao: {
     rotulo: 'Área de atuação · 06',
@@ -84,7 +84,7 @@ const AREAS_DETALHE = {
       'Análise de viabilidade de restituição ou compensação administrativa',
       'Parecer franco indicando se vale ou não avançar com o pedido',
     ],
-    responsavel: 'Equipe Técnica CRC · 3 contadores com CRC ativo',
+    responsavel: 'Adriana Souza Contabilidade · Retaguarda técnica e contábil',
   },
 };
 
