@@ -31,48 +31,49 @@
         </h1>
       </div>
 
-      <div class="hero-pe">
-        <div class="hero-frase-col">
-          <div class="hero-frase-palco" aria-live="polite" data-hero-palco>
-            <p class="hero-frase ativo" data-hero-frase>
-              Comparo os regimes com os seus números e mostro onde sua empresa paga menos imposto dentro da lei.
-            </p>
-          </div>
+      <article class="vidro-escuro hero-cartao" data-hero-cartao>
+        <div class="hero-cartao-tempo" aria-hidden="true">
+          <span class="hero-cartao-barra" data-hero-tempo></span>
+        </div>
 
-          <div class="hero-controles" role="group" aria-label="Controle das áreas no destaque inicial">
-            <button type="button" class="seta-redonda hero-seta" aria-label="Área anterior" data-hero-ant>
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="transform:rotate(180deg)"><use href="#ico-seta"/></svg>
-            </button>
-
-            <div class="hero-passos tn" aria-hidden="true">
-              <span data-hero-num>01</span>
-              <span class="hero-traco"><span class="hero-traco-preenchido" data-hero-traco></span></span>
-              <span>06</span>
+        <div class="hero-cartao-conteudo">
+          <div class="hero-frase-col">
+            <div class="hero-frase-palco" aria-live="polite" data-hero-palco>
+              <p class="hero-frase ativo" data-hero-frase>
+                Comparo os regimes com os seus números e mostro onde sua empresa paga menos imposto dentro da lei.
+              </p>
             </div>
 
-            <button type="button" class="seta-redonda hero-seta" aria-label="Próxima área" data-hero-prox>
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#ico-seta"/></svg>
-            </button>
+            <div class="hero-controles" role="group" aria-label="Controle das áreas no destaque inicial">
+              <button type="button" class="seta-redonda hero-seta" aria-label="Área anterior" data-hero-ant>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="transform:rotate(180deg)"><use href="#ico-seta"/></svg>
+              </button>
 
-            <button type="button" class="hero-pausa" aria-label="Pausar rotação automática das áreas" data-hero-pausa>
-              <span class="hero-pausa-ico" aria-hidden="true" data-hero-pausa-ico>❚❚</span>
-            </button>
+              <div class="hero-passos tn" aria-hidden="true">
+                <span data-hero-num>01</span>
+                <span class="hero-traco"><span class="hero-traco-preenchido" data-hero-traco></span></span>
+                <span>06</span>
+              </div>
+
+              <button type="button" class="seta-redonda hero-seta" aria-label="Próxima área" data-hero-prox>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#ico-seta"/></svg>
+              </button>
+
+              <button type="button" class="hero-pausa" aria-label="Pausar rotação automática das áreas" data-hero-pausa>
+                <span class="hero-pausa-ico" aria-hidden="true" data-hero-pausa-ico>❚❚</span>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="hero-pilulas" role="tablist" aria-label="Áreas de atuação da AM Contábeis" data-hero-pilulas>
-          <button type="button" class="hero-pilula ativo" role="tab" aria-selected="true" data-area-idx="0">Planejamento Tributário</button>
-          <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="1">MEI para ME</button>
-          <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="2">BPO Financeiro</button>
-          <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="3">Abertura e Regularização</button>
-          <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="4">Departamento Pessoal</button>
-          <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="5">Revisão Tributária</button>
-        </div>
-
-        <article class="vidro-escuro hero-cartao" data-hero-cartao>
-          <div class="hero-cartao-tempo" aria-hidden="true">
-            <span class="hero-cartao-barra" data-hero-tempo></span>
+          <div class="hero-pilulas" role="tablist" aria-label="Áreas de atuação da AM Contábeis" data-hero-pilulas>
+            <button type="button" class="hero-pilula ativo" role="tab" aria-selected="true" data-area-idx="0">Planejamento Tributário</button>
+            <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="1">MEI para ME</button>
+            <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="2">BPO Financeiro</button>
+            <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="3">Abertura e Regularização</button>
+            <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="4">Departamento Pessoal</button>
+            <button type="button" class="hero-pilula" role="tab" aria-selected="false" data-area-idx="5">Revisão Tributária</button>
           </div>
+
           <div class="hero-cartao-corpo">
             <img
               class="hero-retrato"
@@ -91,15 +92,18 @@
             </div>
             <button
               type="button"
-              class="seta-redonda hero-cartao-abrir"
+              class="hero-cartao-abrir cartao-clicavel"
               aria-label="Ver detalhes desta área"
               data-hero-abrir
             >
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="#ico-seta"/></svg>
+              <span class="hero-cartao-abrir-texto">Ver detalhes</span>
+              <span class="seta-redonda" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><use href="#ico-seta"/></svg>
+              </span>
             </button>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
