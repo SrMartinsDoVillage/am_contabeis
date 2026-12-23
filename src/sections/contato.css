@@ -253,18 +253,17 @@
 
 .contato-midia {
   position: relative;
-  margin-top: calc(clamp(4.75rem, 4rem + 4.5vw, 8.25rem) * -1);
-  margin-right: calc((100vw - var(--container)) / -2);
 }
 
 .contato-foto-quadro {
-  aspect-ratio: 4 / 4.4;
+  border-radius: var(--raio-foto);
+  aspect-ratio: 4 / 4.3;
 }
 
 .contato-endereco {
   position: relative;
   z-index: 2;
-  margin: -4.25rem 2.25rem 0 1.25rem;
+  margin: -3.75rem 1.25rem 0;
   border-radius: var(--raio-cartao);
   padding: 1.35rem;
   display: grid;
@@ -374,10 +373,13 @@
 @media (max-width: 520px) {
   .contato-caminho-dividido {
     flex-wrap: wrap;
-    padding: 0.45rem 0.75rem 0.75rem 0.45rem;
+    padding: 0.55rem 0.75rem 0.85rem;
+    gap: 0.4rem;
   }
   .contato-caminho-link {
+    flex: 1 1 100%;
     width: 100%;
+    padding: 0.5rem 0.25rem;
   }
   .contato-copiar {
     margin-left: 3.65rem;

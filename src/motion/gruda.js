@@ -6,7 +6,7 @@ export function iniciarGruda() {
 
   const ajustarRodape = () => {
     if (!rodape) return;
-    const cabe = rodape.offsetHeight <= window.innerHeight * 0.96;
+    const cabe = rodape.offsetHeight <= window.innerHeight * 0.72;
     rodape.classList.toggle('rodape-solto', !cabe);
   };
 

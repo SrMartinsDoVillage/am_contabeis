@@ -111,9 +111,9 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.72rem;
+  font-size: clamp(0.66rem, 0.64rem + 0.12vw, 0.72rem);
   font-weight: 600;
-  letter-spacing: 0.34em;
+  letter-spacing: clamp(0.16em, 0.12em + 0.35vw, 0.34em);
   text-transform: uppercase;
   color: var(--metal-escuro);
 }
@@ -128,8 +128,8 @@ ol {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.022em;
-  line-height: 0.98;
-  font-size: clamp(2.15rem, 1.5rem + 2.85vw, 4.15rem);
+  line-height: 1.02;
+  font-size: clamp(1.85rem, 1.35rem + 2.15vw, 3.45rem);
   color: var(--tinta);
 }
 
@@ -164,7 +164,7 @@ ol {
 .secao {
   position: relative;
   z-index: 2;
-  padding-block: clamp(4.75rem, 4rem + 4.5vw, 8.25rem);
+  padding-block: clamp(3.5rem, 2.8rem + 3.5vw, 6.5rem);
   overflow-x: clip;
 }
 

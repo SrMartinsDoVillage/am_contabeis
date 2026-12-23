@@ -3,9 +3,9 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
   gap: clamp(2.5rem, 5vw, 5rem);
-  align-items: start;
+  align-items: center;
 }
 
 .equipe-texto {
@@ -52,12 +52,11 @@
 
 .equipe-midia {
   position: relative;
-  margin-top: calc(clamp(4.75rem, 4rem + 4.5vw, 8.25rem) * -1);
-  margin-right: calc((100vw - var(--container)) / -2);
 }
 
 .equipe-foto-quadro {
-  aspect-ratio: 4 / 4.4;
+  border-radius: var(--raio-foto);
+  aspect-ratio: 4 / 4.5;
 }
 
 .equipe-foto-quadro img {
@@ -67,7 +66,7 @@
 .equipe-cartoes {
   position: relative;
   z-index: 2;
-  margin: -3.5rem 2.25rem 0 1.25rem;
+  margin: -3.5rem 1.25rem 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;

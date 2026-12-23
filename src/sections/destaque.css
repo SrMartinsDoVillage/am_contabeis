@@ -27,18 +27,17 @@
 
 .destaque-midia {
   position: relative;
-  margin-right: calc((100vw - var(--container)) / -2);
 }
 
 .destaque-foto-quadro {
-  border-radius: var(--raio-foto) 0 0 var(--raio-foto);
+  border-radius: var(--raio-foto);
   aspect-ratio: 16 / 10.5;
 }
 
 .destaque-prazos {
   position: relative;
   z-index: 2;
-  margin: -3.2rem 2.5rem 0 1.5rem;
+  margin: -3.2rem 1.25rem 0;
   border-radius: var(--raio-cartao);
   padding: 1.35rem 1.5rem;
   display: grid;

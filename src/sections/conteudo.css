@@ -1,16 +1,16 @@
-/* 07 — Conteúdo: foto em bandeira + 4 cartões de artigo clicáveis que abrem no painel */
+/* 07 — Conteúdo: foto editorial alinhada + 4 cartões tipográficos que abrem o artigo no painel */
 .conteudo-miolo {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(2.25rem, 4vw, 3.5rem);
 }
 
 .conteudo-topo {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
   gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: end;
+  align-items: center;
 }
 
 .conteudo-texto {
@@ -18,13 +18,9 @@
   gap: 1.5rem;
 }
 
-.conteudo-midia {
-  margin-top: calc(clamp(4.75rem, 4rem + 4.5vw, 8.25rem) * -1);
-  margin-right: calc((100vw - var(--container)) / -2);
-}
-
 .conteudo-foto-quadro {
-  aspect-ratio: 4 / 3.1;
+  border-radius: var(--raio-foto);
+  aspect-ratio: 4 / 3;
 }
 
 .artigos-grade {
@@ -36,48 +32,33 @@
 .artigo-cartao {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   text-align: left;
-  padding: 0.9rem;
+  padding: 1.35rem;
   border-radius: var(--raio-cartao);
   background: var(--papel);
   border: 1px solid var(--linha);
+  min-height: 15.5rem;
   transition: border-color 0.3s var(--vai), transform 0.35s var(--sai), background-color 0.3s var(--vai);
-}
-
-.artigo-foto-caixa {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 0.85rem;
-  overflow: hidden;
-  background: var(--noite-2);
-  margin-bottom: 1rem;
-}
-
-.artigo-foto-caixa img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s var(--sai);
 }
 
 .artigo-corpo {
   display: grid;
-  gap: 0.5rem;
-  margin-bottom: 1.15rem;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
 }
 
 .artigo-tema {
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--metal-escuro);
 }
 
 .artigo-corpo h3 {
   font-family: var(--fonte-titulo);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   font-weight: 700;
   text-transform: uppercase;
   line-height: 1.18;
@@ -85,8 +66,26 @@
   color: var(--tinta);
 }
 
-.artigo-seta {
+.artigo-corpo p {
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--apoio);
+}
+
+.artigo-rodape {
   margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--linha);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.artigo-ler {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tinta);
 }
 
 @media (hover: hover) {
@@ -94,12 +93,9 @@
     border-color: var(--metal-escuro);
     transform: translateY(-4px);
   }
-  .artigo-cartao:hover .artigo-foto-caixa img {
-    transform: scale(1.06);
-  }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .artigos-grade {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -109,42 +105,15 @@
   .conteudo-topo {
     grid-template-columns: 1fr;
   }
-  .conteudo-midia {
-    margin-top: 0;
-    margin-right: 0;
-  }
-  .conteudo-foto-quadro {
-    border-radius: var(--raio-foto);
-  }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 640px) {
   .artigos-grade {
     grid-template-columns: 1fr;
-    gap: 0.65rem;
+    gap: 0.75rem;
   }
   .artigo-cartao {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 0.7rem;
-  }
-  .artigo-foto-caixa {
-    width: 5.5rem;
-    height: 4.1rem;
-    aspect-ratio: 4 / 3;
-    margin-bottom: 0;
-    flex-shrink: 0;
-  }
-  .artigo-corpo {
-    margin-bottom: 0;
-    flex: 1;
-    gap: 0.25rem;
-  }
-  .artigo-corpo h3 {
-    font-size: 0.92rem;
-  }
-  .artigo-seta {
-    margin-top: 0;
+    min-height: 0;
+    padding: 1.15rem;
   }
 }

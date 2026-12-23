@@ -29,9 +29,15 @@
   --vai: cubic-bezier(0.4, 0, 0.2, 1);
   --mola: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  --container: min(82rem, calc(100vw - 3rem));
+  --container: min(80rem, calc(100vw - 3rem));
   --raio-cartao: 1.25rem;
   --raio-foto: 1.35rem;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --container: calc(100vw - 2rem);
+  }
 }
 
 /* Variante ?tema=marinho */

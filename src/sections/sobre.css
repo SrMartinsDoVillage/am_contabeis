@@ -39,7 +39,7 @@
 .sobre-painel {
   position: relative;
   z-index: 2;
-  margin: -3.25rem 1.5rem 0;
+  margin: -2.85rem 1rem 0;
   border-radius: var(--raio-cartao);
   padding: 1.35rem 1.5rem;
   display: grid;

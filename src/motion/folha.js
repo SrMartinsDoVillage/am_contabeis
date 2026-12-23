@@ -6,8 +6,6 @@ const AREAS_DETALHE = {
     rotulo: 'Área de atuação · 01',
     titulo: 'Planejamento Tributário',
     assunto: 'Planejamento Tributário e Fator R',
-    foto: './img/area-planejamento-960.webp',
-    alt: 'Mesa de planejamento tributário com relatórios',
     resumo: 'Comparo Simples Nacional (Anexos I a V), Lucro Presumido e impacto do Fator R com os seus números reais antes de qualquer troca.',
     itens: [
       'Comparativo anual com alíquotas efetivas por anexo e faixa de faturamento',
@@ -22,8 +20,6 @@ const AREAS_DETALHE = {
     rotulo: 'Área de atuação · 02',
     titulo: 'MEI para ME sem susto',
     assunto: 'Migração de MEI para ME',
-    foto: './img/area-mei-960.webp',
-    alt: 'Mesa organizada para gestão de pequeno negócio',
     resumo: 'Acompanho a evolução do seu faturamento frente ao teto de R$ 81 mil ao ano para evitar o desenquadramento retroativo com multa.',
     itens: [
       'Monitoramento mensal da proximidade do limite de R$ 81 mil/ano (R$ 6.750/mês)',
@@ -38,8 +34,6 @@ const AREAS_DETALHE = {
     rotulo: 'Área de atuação · 03',
     titulo: 'BPO Financeiro',
     assunto: 'BPO Financeiro e Margem',
-    foto: './img/area-bpo-960.webp',
-    alt: 'Arquitetura corporativa em vidro e bronze',
     resumo: 'Organizo a rotina financeira para separar caixa pessoal de caixa da empresa e mostrar a margem real todo mês.',
     itens: [
       'Conciliação bancária periódica e classificação clara de entradas e saídas',
@@ -54,8 +48,6 @@ const AREAS_DETALHE = {
     rotulo: 'Área de atuação · 04',
     titulo: 'Abertura e Regularização',
     assunto: 'Abertura e Regularização de Empresa',
-    foto: './img/area-abertura-960.webp',
-    alt: 'Portas em madeira escura e puxadores de bronze',
     resumo: 'Cuido da Junta Comercial, Receita Federal, alvará e certificado digital, informando cada andamento direto pelo WhatsApp.',
     itens: [
       'Estudo prévio de CNAE, natureza jurídica (SLU/LTDA) e regime tributário inicial',
@@ -70,8 +62,6 @@ const AREAS_DETALHE = {
     rotulo: 'Área de atuação · 05',
     titulo: 'Departamento Pessoal',
     assunto: 'Departamento Pessoal e eSocial',
-    foto: './img/area-dp-960.webp',
-    alt: 'Ambiente corporativo claro em madeira e pedra',
     resumo: 'Folha, pró-labore, férias, rescisões e eSocial em dia, com assinatura técnica de contadores com CRC ativo.',
     itens: [
       'Folha mensal de pagamento, recibos de pró-labore e guias de INSS e FGTS',
@@ -86,8 +76,6 @@ const AREAS_DETALHE = {
     rotulo: 'Área de atuação · 06',
     titulo: 'Revisão Tributária de 5 Anos',
     assunto: 'Revisão Tributária de 5 Anos',
-    foto: './img/area-revisao-960.webp',
-    alt: 'Pastas arquivísticas para auditoria de documentos fiscais',
     resumo: 'Audito até 60 meses de pagamentos e notas fiscais para identificar valores recolhidos a maior e verificar se há crédito real.',
     itens: [
       'Conferência de notas de saída por NCM para produtos monofásicos de PIS/COFINS',
@@ -104,29 +92,21 @@ const ARTIGOS_META = {
   'fator-r': {
     rotulo: 'Simples Nacional · Fator R',
     titulo: 'Como o Fator R de 28% derruba a alíquota inicial de 15,5% para 6%',
-    foto: './img/artigo-fator-r-1280.webp',
-    alt: 'Papéis e caneta de planejamento tributário',
     assunto: 'Fator R e Anexo III',
   },
   mei: {
     rotulo: 'MEI · Desenquadramento',
     titulo: 'Passou de R$ 81 mil no ano? Quando a saída do MEI evita cobrança retroativa',
-    foto: './img/artigo-mei-1280.webp',
-    alt: 'Mesa de trabalho de pequeno empreendedor',
     assunto: 'Limite do MEI e migração para ME',
   },
   regime: {
     rotulo: 'Regime Tributário',
     titulo: 'Simples ou Lucro Presumido: por que manter o regime da abertura custa caro',
-    foto: './img/artigo-regime-1280.webp',
-    alt: 'Sala executiva com vista da cidade',
     assunto: 'Comparativo Simples vs Presumido',
   },
   revisao: {
     rotulo: 'Revisão de 5 anos',
     titulo: 'Quando empresas do comércio pagam PIS e COFINS em dobro sem perceber',
-    foto: './img/artigo-revisao-1280.webp',
-    alt: 'Pastas arquivísticas de revisão fiscal',
     assunto: 'Revisão tributária de 5 anos',
   },
 };
@@ -191,7 +171,6 @@ export function iniciarFolha({ definirAssunto }) {
   const btnMenuFechar = document.querySelector('[data-menu-fechar]');
 
   const rotuloEl = painel?.querySelector('[data-painel-rotulo]');
-  const fotoEl = painel?.querySelector('[data-painel-foto]');
   const tituloEl = painel?.querySelector('[data-painel-titulo]');
   const conteudoEl = painel?.querySelector('[data-painel-conteudo]');
   const btnFecharPainel = painel?.querySelector('[data-painel-fechar]');
@@ -225,10 +204,6 @@ export function iniciarFolha({ definirAssunto }) {
     assuntoAtual = dado.assunto;
     if (rotuloEl) rotuloEl.textContent = dado.rotulo;
     if (tituloEl) tituloEl.textContent = dado.titulo;
-    if (fotoEl) {
-      fotoEl.src = dado.foto;
-      fotoEl.alt = dado.alt;
-    }
     if (conteudoEl) {
       conteudoEl.replaceChildren();
       const p = document.createElement('p');
@@ -262,10 +237,6 @@ export function iniciarFolha({ definirAssunto }) {
     assuntoAtual = meta.assunto;
     if (rotuloEl) rotuloEl.textContent = meta.rotulo;
     if (tituloEl) tituloEl.textContent = meta.titulo;
-    if (fotoEl) {
-      fotoEl.src = meta.foto;
-      fotoEl.alt = meta.alt;
-    }
     if (conteudoEl) {
       conteudoEl.replaceChildren(tpl.content.cloneNode(true));
     }

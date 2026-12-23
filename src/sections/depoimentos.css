@@ -53,18 +53,17 @@
 
 .depoimentos-midia {
   position: relative;
-  margin-top: calc(clamp(4.75rem, 4rem + 4.5vw, 8.25rem) * -1);
-  margin-right: calc((100vw - var(--container)) / -2);
 }
 
 .depoimentos-foto-quadro {
-  aspect-ratio: 4 / 3.1;
+  border-radius: var(--raio-foto);
+  aspect-ratio: 4 / 3;
 }
 
 .depoimentos-placa {
   position: relative;
   z-index: 2;
-  margin: -1.65rem 2.25rem 0 1.25rem;
+  margin: -1.65rem 1.25rem 0;
   width: fit-content;
   max-width: calc(100% - 2.5rem);
   padding: 0.9rem 1.35rem;

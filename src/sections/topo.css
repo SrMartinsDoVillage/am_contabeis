@@ -176,7 +176,7 @@ html.js:not(.aberta) .topo {
   transform: translate3d(0, -108%, 0);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .topo-capsula {
     display: none;
   }
@@ -184,7 +184,7 @@ html.js:not(.aberta) .topo {
 
 @media (max-width: 560px) {
   .topo {
-    padding: 12px 16px;
+    padding: 10px 16px;
   }
   .topo.topo-barra {
     padding: 7px 16px;
