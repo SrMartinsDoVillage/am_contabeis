@@ -1,0 +1,295 @@
+/* Peças compartilhadas: botões em pílula, setas redondas, cartões de vidro, links e painel de leitura */
+
+/* Seta deslizante em dupla dentro de botões em pílula */
+.seta-janela {
+  position: relative;
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.seta-trilho {
+  display: flex;
+  width: 32px;
+  transform: translateX(-16px);
+  transition: transform 0.42s var(--sai);
+}
+
+.seta-ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Botão em pílula com faixa de bronze atravessando no hover */
+.botao {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 48px;
+  padding: 0.85rem 1.65rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: transform 0.28s var(--vai), color 0.28s var(--vai), border-color 0.28s var(--vai);
+}
+
+.botao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, var(--metal-escuro), var(--metal));
+  transform: translateX(-102%);
+  transition: transform 0.5s var(--sai);
+}
+
+.botao-escuro {
+  background: var(--noite);
+  color: var(--claro);
+}
+
+.botao-claro {
+  background: var(--claro);
+  color: var(--noite);
+}
+
+.botao-contorno {
+  background: transparent;
+  border: 1px solid var(--vidro-borda);
+  color: var(--tinta);
+}
+
+.secao-escura .botao-contorno {
+  border-color: var(--vidro-borda-escura);
+  color: var(--claro);
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .botao:hover::before {
+    transform: translateX(0);
+  }
+  .botao-claro:hover {
+    color: var(--noite);
+  }
+  .botao-escuro:hover {
+    color: var(--noite);
+  }
+  .botao:hover .seta-trilho {
+    transform: translateX(0);
+  }
+}
+
+/* Link de apoio com ladrilho de ícone + texto sublinhado */
+.apoio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--tinta);
+  min-height: 44px;
+}
+
+.secao-escura .apoio-link {
+  color: var(--claro);
+}
+
+.apoio-ladrilho {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--papel-3);
+  color: var(--tinta);
+  flex-shrink: 0;
+  transition: background-color 0.25s var(--vai), color 0.25s var(--vai);
+}
+
+.secao-escura .apoio-ladrilho {
+  background: rgba(245, 242, 237, 0.1);
+  color: var(--claro);
+}
+
+.apoio-texto {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--metal-escuro);
+  transition: color 0.25s var(--vai);
+}
+
+.secao-escura .apoio-texto {
+  text-decoration-color: var(--metal);
+}
+
+@media (hover: hover) {
+  .apoio-link:hover .apoio-ladrilho {
+    background: var(--metal);
+    color: var(--noite);
+  }
+  .apoio-link:hover .apoio-texto {
+    color: var(--metal-escuro);
+  }
+  .secao-escura .apoio-link:hover .apoio-texto {
+    color: var(--metal-claro);
+  }
+}
+
+/* Seta redonda de cartões e trilhos */
+.seta-redonda {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--vidro-borda);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.28s var(--vai), border-color 0.28s var(--vai), color 0.28s var(--vai), transform 0.28s var(--vai);
+}
+
+.secao-escura .seta-redonda {
+  border-color: var(--vidro-borda-escura);
+  color: var(--claro);
+}
+
+.seta-redonda:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .seta-redonda:not(:disabled):hover,
+  .cartao-clicavel:hover .seta-redonda {
+    background: var(--metal);
+    border-color: var(--metal);
+    color: var(--noite);
+  }
+}
+
+/* Placas de vidro claro e escuro */
+.vidro-claro {
+  background: var(--vidro-claro);
+  border: 1px solid var(--vidro-borda);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--tinta);
+}
+
+.vidro-escuro {
+  background: var(--vidro-escuro);
+  border: 1px solid var(--vidro-borda-escura);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--claro);
+}
+
+/* Foto em bandeira (sangrando à direita, canto inferior esquerdo arredondado) */
+.bandeira {
+  border-radius: 0 0 0 var(--raio-foto);
+  overflow: hidden;
+}
+
+/* Painel de leitura (<dialog> com slide da direita no desktop, de baixo no celular) */
+dialog.painel {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  width: min(36rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: -24px 0 70px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transition: opacity 0.34s var(--vai), transform 0.42s var(--sai), display 0.42s, overlay 0.42s;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.painel {
+    transform: translateX(100%);
+  }
+  dialog.painel[open]:not([data-closing]) {
+    transform: translateX(0);
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+}
+
+dialog.painel[open]:not([data-closing]) {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+dialog.painel:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.painel::backdrop {
+  background: rgba(15, 14, 13, 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition: background-color 0.35s var(--vai), backdrop-filter 0.35s var(--vai), display 0.35s, overlay 0.35s;
+  transition-behavior: allow-discrete;
+}
+
+dialog.painel[open]:not([data-closing])::backdrop {
+  background: rgba(15, 14, 13, 0.62);
+  backdrop-filter: blur(4px);
+  @starting-style {
+    background: rgba(15, 14, 13, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (max-width: 720px) {
+  dialog.painel {
+    margin: auto 0 0 0;
+    width: 100vw;
+    height: min(90dvh, 46rem);
+    border-radius: 1.35rem 1.35rem 0 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.painel {
+      transform: translateY(100%);
+    }
+    dialog.painel[open]:not([data-closing]) {
+      transform: translateY(0);
+      @starting-style {
+        transform: translateY(100%);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.painel,
+  dialog.painel::backdrop,
+  .botao,
+  .botao::before,
+  .seta-trilho {
+    transition-duration: 0.08s;
+  }
+}

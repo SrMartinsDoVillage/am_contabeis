@@ -1,0 +1,102 @@
+/* 02 — Sobre: texto e ações à esquerda, foto da recepção + painel de vidro com 3 números à direita */
+.sobre-grade {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+.sobre-texto {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.sobre-paragrafos {
+  display: grid;
+  gap: 1rem;
+}
+
+.sobre-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+  padding-top: 0.4rem;
+}
+
+.sobre-midia {
+  position: relative;
+  padding-bottom: 3.25rem;
+}
+
+.sobre-foto-quadro {
+  border-radius: var(--raio-foto);
+  aspect-ratio: 4 / 3;
+}
+
+.sobre-painel {
+  position: relative;
+  z-index: 2;
+  margin: -3.25rem 1.5rem 0;
+  border-radius: var(--raio-cartao);
+  padding: 1.35rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  box-shadow: 0 24px 48px rgba(26, 25, 24, 0.12);
+}
+
+.sobre-numero {
+  display: grid;
+  gap: 0.25rem;
+  padding-right: 0.75rem;
+  border-right: 1px solid var(--linha);
+}
+
+.sobre-numero:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.sobre-numero strong {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.sobre-numero span {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--apoio);
+}
+
+@media (max-width: 900px) {
+  .sobre-grade {
+    grid-template-columns: 1fr;
+  }
+  .sobre-midia {
+    padding-bottom: 0;
+  }
+  .sobre-painel {
+    margin: -2rem 0.75rem 0;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .sobre-numero {
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+    padding-right: 0;
+    padding-bottom: 0.75rem;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .sobre-numero:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}

@@ -1,0 +1,363 @@
+/* Reset, tipografia, camadas gruda e entradas data-revela */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--noite);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--noite);
+  color: var(--tinta);
+  font-size: clamp(0.97rem, 0.94rem + 0.18vw, 1.06rem);
+  line-height: 1.62;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Foco visível em qualquer fundo */
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--metal);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: fixed;
+  top: -4rem;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--claro);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: top 0.2s var(--vai);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.recipiente {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+/* Tipografia da casa */
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--metal-escuro);
+}
+
+.secao-escura .rotulo,
+.hero .rotulo {
+  color: var(--metal-claro);
+}
+
+.titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.022em;
+  line-height: 0.98;
+  font-size: clamp(2.15rem, 1.5rem + 2.85vw, 4.15rem);
+  color: var(--tinta);
+}
+
+.titulo .apagado {
+  color: var(--cinza);
+}
+
+.secao-escura .titulo,
+.hero .titulo {
+  color: var(--claro);
+}
+
+.secao-escura .titulo .apagado,
+.hero .titulo .apagado {
+  color: var(--cinza-noite);
+}
+
+.corpo {
+  color: var(--apoio);
+  max-width: 52ch;
+}
+
+.secao-escura .corpo {
+  color: var(--cinza-noite);
+}
+
+.tn {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Camadas que sobem por cima da anterior */
+.secao {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(4.75rem, 4rem + 4.5vw, 8.25rem);
+  overflow-x: clip;
+}
+
+.secao-papel {
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.secao-papel-2 {
+  background: var(--papel-2);
+  color: var(--tinta);
+}
+
+.secao-escura {
+  background: var(--noite);
+  color: var(--claro);
+}
+
+.gruda {
+  position: relative;
+  will-change: transform;
+}
+
+.gruda-alvo {
+  transform: translate3d(0, calc(var(--gruda-sobe, 0) * -1px), 0);
+  will-change: transform;
+}
+
+.gruda::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--gruda-veu, 0);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Marca d'água gigante com selo que se desenha */
+.marca-agua {
+  position: absolute;
+  top: clamp(2rem, 4vw, 4.5rem);
+  right: clamp(-4rem, -2vw, 2rem);
+  width: clamp(19rem, 34vw, 31rem);
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(0, var(--paralaxe-selo, 0px), 0);
+}
+
+.secao-escura .marca-agua {
+  opacity: 0.17;
+}
+
+html.js .marca-agua[data-revela='some'].entrou {
+  opacity: 0.13;
+}
+
+html.js .secao-escura .marca-agua[data-revela='some'].entrou {
+  opacity: 0.17;
+}
+
+.marca-agua .selo-aro,
+.marca-agua .selo-letra {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.35s var(--sai);
+}
+
+.marca-agua.entrou .selo-aro-fora {
+  stroke-dashoffset: 0;
+}
+
+.marca-agua.entrou .selo-aro-dentro {
+  stroke-dashoffset: 0;
+  transition-delay: 0.12s;
+}
+
+.marca-agua.entrou .selo-letra {
+  stroke-dashoffset: 0;
+  transition-delay: 0.24s;
+}
+
+/* Entradas data-revela */
+html.js [data-revela] {
+  opacity: 0;
+}
+
+html.js [data-revela='sobe'] {
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 1.05s var(--sai), transform 1.05s var(--sai);
+}
+
+html.js [data-revela='lado'] {
+  transform: translate3d(26px, 0, 0);
+  transition: opacity 1.05s var(--sai), transform 1.05s var(--sai);
+}
+
+html.js [data-revela='some'] {
+  transition: opacity 0.9s var(--sai);
+}
+
+html.js [data-revela].entrou {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Máscara de abertura para fotos */
+.foto-quadro {
+  position: relative;
+  overflow: hidden;
+  background: var(--noite-2);
+}
+
+.foto-quadro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.js [data-revela='foto'] {
+  opacity: 1;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.25s var(--sai);
+}
+
+html.js [data-revela='foto'] img {
+  transform: scale(1.14) translate3d(0, var(--paralaxe-y, 0%), 0);
+  transition: transform 1.35s var(--sai);
+}
+
+html.js [data-revela='foto'].entrou {
+  clip-path: inset(0 0 0 0);
+}
+
+html.js [data-revela='foto'].entrou img {
+  transform: scale(1.07) translate3d(0, var(--paralaxe-y, 0%), 0);
+}
+
+/* Título por linhas dentro de máscara */
+.linha-mascara {
+  display: block;
+  overflow: hidden;
+}
+
+.linha-conteudo {
+  display: block;
+}
+
+html.js [data-revela='linhas'] {
+  opacity: 1;
+}
+
+html.js [data-revela='linhas'] .linha-conteudo {
+  transform: translate3d(0, 108%, 0);
+  transition: transform 0.95s var(--sai);
+  transition-delay: calc(var(--linha-i, 0) * 95ms);
+}
+
+html.js [data-revela='linhas'].entrou .linha-conteudo {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Grupo em escada de 85ms */
+html.js [data-revela='grupo'] {
+  opacity: 1;
+}
+
+html.js [data-revela='grupo'] > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.9s var(--sai), transform 0.9s var(--sai);
+  transition-delay: calc(var(--filho-i, 0) * 85ms);
+}
+
+html.js [data-revela='grupo'].entrou > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-revela],
+  html.js [data-revela='foto'],
+  html.js [data-revela='linhas'] .linha-conteudo,
+  html.js [data-revela='grupo'] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .marca-agua .selo-aro,
+  .marca-agua .selo-letra {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .gruda::after {
+    display: none;
+  }
+}

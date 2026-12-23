@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="am-bronze-mark" x1="12" y1="12" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d8b98c"/>
+      <stop offset="50%" stop-color="#c19b6c"/>
+      <stop offset="100%" stop-color="#8f6e44"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" stroke="url(#am-bronze-mark)" stroke-width="2"/>
+  <circle cx="60" cy="60" r="46" stroke="url(#am-bronze-mark)" stroke-width="1.15" opacity="0.68"/>
+  <path d="M30 77L42 43L54 77M34.5 66H49.5M60 77V43L74.5 66L89 43V77" stroke="url(#am-bronze-mark)" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

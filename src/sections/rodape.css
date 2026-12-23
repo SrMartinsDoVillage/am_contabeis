@@ -1,0 +1,146 @@
+/* Rodapé escuro preso sob a página e revelado quando o Contato sobe */
+.rodape {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--noite);
+  color: var(--claro);
+  padding-block: clamp(3.5rem, 5vw, 5.25rem) clamp(2rem, 3vw, 2.75rem);
+  border-top: 1px solid var(--linha-clara);
+}
+
+.rodape.rodape-solto {
+  position: relative;
+}
+
+.rodape-miolo {
+  display: grid;
+  gap: clamp(2.5rem, 4vw, 3.75rem);
+}
+
+.rodape-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--linha-clara);
+}
+
+.rodape-marca-grupo {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.rodape-marca-grupo .selo {
+  width: 3.1rem;
+  height: 3.1rem;
+  flex-shrink: 0;
+}
+
+.rodape-marca-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+}
+
+.rodape-mote {
+  font-size: 0.88rem;
+  color: var(--cinza-noite);
+  margin-top: 0.25rem;
+}
+
+.rodape-colunas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.rodape-col h3 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--metal-claro);
+  margin-bottom: 1rem;
+}
+
+.rodape-col ul {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.rodape-col a,
+.rodape-col button,
+.rodape-subir {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.22rem;
+  font-size: 0.9rem;
+  color: rgba(245, 242, 237, 0.82);
+  text-decoration: none;
+  text-align: left;
+  transition: color 0.25s var(--vai);
+}
+
+.rodape-col a::after,
+.rodape-col button::after,
+.rodape-subir::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.1rem;
+  height: 1px;
+  background: var(--metal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s var(--sai);
+}
+
+@media (hover: hover) {
+  .rodape-col a:hover,
+  .rodape-col button:hover,
+  .rodape-subir:hover {
+    color: var(--claro);
+  }
+  .rodape-col a:hover::after,
+  .rodape-col button:hover::after,
+  .rodape-subir:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.rodape-texto-apoio {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--cinza-noite);
+}
+
+.rodape-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--linha-clara);
+  font-size: 0.8rem;
+  color: var(--cinza-noite);
+}
+
+@media (max-width: 900px) {
+  .rodape-colunas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .rodape-colunas {
+    grid-template-columns: 1fr;
+  }
+}

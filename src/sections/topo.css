@@ -1,0 +1,195 @@
+/* Topo fixo em escala real (px fixos), cápsula com realce deslizante e barra que recolhe ao rolar */
+.topo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 16px 24px;
+  transition: transform 0.55s var(--sai), opacity 0.55s var(--sai), background-color 0.35s var(--vai), border-color 0.35s var(--vai), padding 0.35s var(--vai);
+}
+
+html.js:not(.aberta) .topo {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0);
+}
+
+.topo-miolo {
+  width: var(--container);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topo-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--claro);
+  flex-shrink: 0;
+}
+
+.topo-marca .selo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.topo-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.topo-nome strong {
+  font-weight: 700;
+}
+
+.topo-capsula {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(27, 26, 24, 0.52);
+  border: 1px solid var(--vidro-borda-escura);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.topo-realce {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(245, 242, 237, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.42s var(--sai), width 0.42s var(--sai), opacity 0.25s var(--vai);
+}
+
+.topo-realce.ativo {
+  opacity: 1;
+}
+
+.topo-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  color: rgba(245, 242, 237, 0.8);
+  white-space: nowrap;
+  transition: color 0.25s var(--vai);
+}
+
+.topo-link.ativo {
+  color: var(--claro);
+}
+
+@media (hover: hover) {
+  .topo-link:hover {
+    color: var(--claro);
+  }
+}
+
+.topo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.topo-cta {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.topo-menu-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--vidro-borda-escura);
+  background: rgba(27, 26, 24, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--claro);
+  transition: background-color 0.25s var(--vai), border-color 0.25s var(--vai), transform 0.25s var(--vai);
+}
+
+.topo-menu-linhas {
+  display: grid;
+  gap: 5px;
+  width: 16px;
+}
+
+.topo-menu-linhas span {
+  display: block;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+@media (hover: hover) {
+  .topo-menu-btn:hover {
+    background: var(--metal);
+    border-color: var(--metal);
+    color: var(--noite);
+  }
+}
+
+/* Barra escura compacta depois do hero */
+.topo.topo-barra {
+  padding: 7px 24px;
+  min-height: 54px;
+  background: rgba(27, 26, 24, 0.92);
+  border-bottom: 1px solid var(--linha-clara);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.topo.topo-barra .topo-capsula,
+.topo.topo-barra .topo-menu-btn {
+  background: rgba(245, 242, 237, 0.06);
+}
+
+.topo.topo-oculto {
+  transform: translate3d(0, -108%, 0);
+}
+
+@media (max-width: 960px) {
+  .topo-capsula {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .topo {
+    padding: 12px 16px;
+  }
+  .topo.topo-barra {
+    padding: 7px 16px;
+  }
+  .topo-cta {
+    display: none;
+  }
+}

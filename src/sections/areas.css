@@ -1,0 +1,163 @@
+/* 03 — Áreas de atuação (seção escura, 6 cartões em fileira no desktop e linhas no celular) */
+.areas-miolo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.areas-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.areas-topo .rotulo {
+  margin-bottom: 1rem;
+}
+
+.areas-intro {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.areas-nota {
+  padding-left: 1rem;
+  border-left: 1px solid var(--metal);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--metal-claro);
+}
+
+.areas-grade {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.area-cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.85rem;
+  border-radius: var(--raio-cartao);
+  background: rgba(245, 242, 237, 0.04);
+  border: 1px solid var(--linha-clara);
+  transition: background-color 0.3s var(--vai), border-color 0.3s var(--vai), transform 0.35s var(--sai);
+}
+
+.area-foto-caixa {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: var(--noite-2);
+  margin-bottom: 0.95rem;
+}
+
+.area-foto-caixa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--sai);
+}
+
+.area-ico {
+  color: var(--metal-claro);
+  margin-bottom: 0.65rem;
+}
+
+.area-texto {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+}
+
+.area-texto h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--claro);
+}
+
+.area-texto p {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--cinza-noite);
+}
+
+.area-seta {
+  margin-top: auto;
+}
+
+@media (hover: hover) {
+  .area-cartao:hover {
+    background: rgba(245, 242, 237, 0.08);
+    border-color: rgba(193, 155, 108, 0.45);
+  }
+  .area-cartao:hover .area-foto-caixa img {
+    transform: scale(1.06);
+  }
+}
+
+.areas-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+}
+
+@media (max-width: 1200px) {
+  .areas-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .areas-topo {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .areas-grade {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .area-cartao {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem;
+  }
+  .area-foto-caixa {
+    width: 4.75rem;
+    height: 4.75rem;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  .area-ico {
+    display: none;
+  }
+  .area-texto {
+    margin-bottom: 0;
+    flex: 1;
+    gap: 0.2rem;
+  }
+  .area-texto h3 {
+    font-size: 0.96rem;
+  }
+  .area-texto p {
+    font-size: 0.8rem;
+  }
+  .area-seta {
+    margin-top: 0;
+  }
+}

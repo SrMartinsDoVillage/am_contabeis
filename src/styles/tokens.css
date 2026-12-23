@@ -1,0 +1,81 @@
+/* Paleta em papéis, tipografia e curvas de movimento */
+:root {
+  --papel: #e8e5e0;
+  --papel-2: #dfdbd4;
+  --papel-3: #d6d1c8;
+  --tinta: #1a1918;
+  --apoio: #4f4c48;
+  --cinza: #6f6b65;
+  --cinza-noite: #a59f96;
+  --noite: #1b1a18;
+  --noite-2: #242220;
+  --claro: #f5f2ed;
+
+  --metal: #c19b6c;
+  --metal-claro: #d8b98c;
+  --metal-escuro: #8f6e44;
+
+  --linha: rgba(26, 25, 24, 0.14);
+  --linha-clara: rgba(245, 242, 237, 0.16);
+  --vidro-claro: rgba(245, 242, 237, 0.68);
+  --vidro-borda: rgba(26, 25, 24, 0.12);
+  --vidro-escuro: rgba(27, 26, 24, 0.72);
+  --vidro-borda-escura: rgba(245, 242, 237, 0.18);
+
+  --fonte-titulo: 'Red Hat Display Variable', 'Red Hat Display', system-ui, sans-serif;
+  --fonte-texto: 'Red Hat Text Variable', 'Red Hat Text', system-ui, sans-serif;
+
+  --sai: cubic-bezier(0.16, 1, 0.3, 1);
+  --vai: cubic-bezier(0.4, 0, 0.2, 1);
+  --mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --container: min(82rem, calc(100vw - 3rem));
+  --raio-cartao: 1.25rem;
+  --raio-foto: 1.35rem;
+}
+
+/* Variante ?tema=marinho */
+html[data-tema='marinho'] {
+  --papel: #e9ecf1;
+  --papel-2: #dfe4ec;
+  --papel-3: #d3dae5;
+  --tinta: #111827;
+  --apoio: #3e4a5e;
+  --cinza: #606d82;
+  --cinza-noite: #9aa7bc;
+  --noite: #0d1424;
+  --noite-2: #141e35;
+  --claro: #f4f6fa;
+  --metal: #8fa6c9;
+  --metal-claro: #b8c9e2;
+  --metal-escuro: #5c7498;
+  --linha: rgba(17, 24, 39, 0.14);
+  --linha-clara: rgba(244, 246, 250, 0.16);
+  --vidro-claro: rgba(244, 246, 250, 0.72);
+  --vidro-borda: rgba(17, 24, 39, 0.12);
+  --vidro-escuro: rgba(13, 20, 36, 0.74);
+  --vidro-borda-escura: rgba(244, 246, 250, 0.18);
+}
+
+/* Variante ?tema=oliva */
+html[data-tema='oliva'] {
+  --papel: #e6e7e0;
+  --papel-2: #dcddd4;
+  --papel-3: #d1d2c6;
+  --tinta: #181b15;
+  --apoio: #464c40;
+  --cinza: #666c5f;
+  --cinza-noite: #9ea596;
+  --noite: #181c15;
+  --noite-2: #22271e;
+  --claro: #f3f4ef;
+  --metal: #b5a373;
+  --metal-claro: #cfc198;
+  --metal-escuro: #837349;
+  --linha: rgba(24, 27, 21, 0.14);
+  --linha-clara: rgba(243, 244, 239, 0.16);
+  --vidro-claro: rgba(243, 244, 239, 0.72);
+  --vidro-borda: rgba(24, 27, 21, 0.12);
+  --vidro-escuro: rgba(24, 28, 21, 0.74);
+  --vidro-borda-escura: rgba(243, 244, 239, 0.18);
+}

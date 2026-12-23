@@ -1,0 +1,150 @@
+/* 07 — Conteúdo: foto em bandeira + 4 cartões de artigo clicáveis que abrem no painel */
+.conteudo-miolo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.conteudo-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
+.conteudo-texto {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.conteudo-midia {
+  margin-top: calc(clamp(4.75rem, 4rem + 4.5vw, 8.25rem) * -1);
+  margin-right: calc((100vw - var(--container)) / -2);
+}
+
+.conteudo-foto-quadro {
+  aspect-ratio: 4 / 3.1;
+}
+
+.artigos-grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.artigo-cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.9rem;
+  border-radius: var(--raio-cartao);
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  transition: border-color 0.3s var(--vai), transform 0.35s var(--sai), background-color 0.3s var(--vai);
+}
+
+.artigo-foto-caixa {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: var(--noite-2);
+  margin-bottom: 1rem;
+}
+
+.artigo-foto-caixa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--sai);
+}
+
+.artigo-corpo {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.artigo-tema {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--metal-escuro);
+}
+
+.artigo-corpo h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.artigo-seta {
+  margin-top: auto;
+}
+
+@media (hover: hover) {
+  .artigo-cartao:hover {
+    border-color: var(--metal-escuro);
+    transform: translateY(-4px);
+  }
+  .artigo-cartao:hover .artigo-foto-caixa img {
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 1080px) {
+  .artigos-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .conteudo-topo {
+    grid-template-columns: 1fr;
+  }
+  .conteudo-midia {
+    margin-top: 0;
+    margin-right: 0;
+  }
+  .conteudo-foto-quadro {
+    border-radius: var(--raio-foto);
+  }
+}
+
+@media (max-width: 720px) {
+  .artigos-grade {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .artigo-cartao {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem;
+  }
+  .artigo-foto-caixa {
+    width: 5.5rem;
+    height: 4.1rem;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  .artigo-corpo {
+    margin-bottom: 0;
+    flex: 1;
+    gap: 0.25rem;
+  }
+  .artigo-corpo h3 {
+    font-size: 0.92rem;
+  }
+  .artigo-seta {
+    margin-top: 0;
+  }
+}

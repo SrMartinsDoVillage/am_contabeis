@@ -1,0 +1,126 @@
+/* Conteúdo interno do painel de leitura (<dialog> estilizado em pecas.css) */
+.painel-miolo {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.75rem 2rem;
+  gap: 1.25rem;
+}
+
+.painel-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.painel-fechar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--vidro-borda);
+  color: var(--tinta);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.22s var(--vai), color 0.22s var(--vai), border-color 0.22s var(--vai);
+}
+
+@media (hover: hover) {
+  .painel-fechar:hover {
+    background: var(--noite);
+    border-color: var(--noite);
+    color: var(--claro);
+  }
+}
+
+.painel-foto-caixa {
+  border-radius: 1rem;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--noite-2);
+  flex-shrink: 0;
+}
+
+.painel-foto-caixa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.painel-titulo {
+  font-size: clamp(1.55rem, 1.25rem + 1.2vw, 2.15rem);
+  line-height: 1.02;
+}
+
+.painel-conteudo {
+  display: grid;
+  gap: 1.15rem;
+  color: var(--apoio);
+  font-size: 0.96rem;
+  line-height: 1.62;
+}
+
+.painel-conteudo h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--tinta);
+  margin: 0.35rem 0 0.25rem;
+}
+
+.painel-lista {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.painel-lista li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--tinta);
+}
+
+.painel-lista li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62rem;
+  width: 0.45rem;
+  height: 1px;
+  background: var(--metal-escuro);
+}
+
+.painel-nota,
+.painel-responsavel {
+  padding: 1rem 1.15rem;
+  border-radius: 0.9rem;
+  background: var(--papel-2);
+  border-left: 2px solid var(--metal-escuro);
+  font-size: 0.9rem;
+  color: var(--tinta);
+}
+
+.painel-responsavel span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--metal-escuro);
+  margin-bottom: 0.25rem;
+}
+
+.painel-rodape {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--linha);
+}
+
+.painel-cta {
+  width: 100%;
+}

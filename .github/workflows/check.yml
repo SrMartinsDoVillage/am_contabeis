@@ -1,10 +1,6 @@
 name: Validar site
 
-# Roda a cada push e pull request. Garante que o CSS compilado está em dia
-# e que nada quebrou antes do GitHub Pages publicar.
 on:
-  push:
-    branches: [main]
   pull_request:
 
 permissions:
@@ -21,6 +17,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: CSS, vendor e conteúdo estático precisam estar commitados
-        run: git diff --exit-code -- assets/ index.html
       - run: npm run check

@@ -1,0 +1,128 @@
+/* 05 — Equipe: foto em bandeira presa ao topo da seção + 2 cartões de vidro + 3 números */
+.equipe-grade {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.equipe-texto {
+  display: grid;
+  gap: 1.65rem;
+}
+
+.equipe-paragrafos {
+  display: grid;
+  gap: 1rem;
+}
+
+.equipe-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+}
+
+.equipe-numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--linha);
+}
+
+.equipe-numeros strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--tinta);
+}
+
+.equipe-numeros span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--apoio);
+}
+
+.equipe-midia {
+  position: relative;
+  margin-top: calc(clamp(4.75rem, 4rem + 4.5vw, 8.25rem) * -1);
+  margin-right: calc((100vw - var(--container)) / -2);
+}
+
+.equipe-foto-quadro {
+  aspect-ratio: 4 / 4.4;
+}
+
+.equipe-foto-quadro img {
+  object-position: top center;
+}
+
+.equipe-cartoes {
+  position: relative;
+  z-index: 2;
+  margin: -3.5rem 2.25rem 0 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.equipe-cartao {
+  border-radius: var(--raio-cartao);
+  padding: 1.15rem 1.25rem;
+  display: grid;
+  gap: 0.55rem;
+  box-shadow: 0 22px 44px rgba(26, 25, 24, 0.12);
+}
+
+.equipe-cartao h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tinta);
+}
+
+.equipe-fio {
+  width: 2rem;
+  height: 1px;
+  background: var(--metal-escuro);
+}
+
+.equipe-cartao p {
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--apoio);
+}
+
+@media (max-width: 900px) {
+  .equipe-grade {
+    grid-template-columns: 1fr;
+  }
+  .equipe-midia {
+    margin-top: 0;
+    margin-right: 0;
+  }
+  .equipe-foto-quadro {
+    border-radius: var(--raio-foto);
+    aspect-ratio: 4 / 4.2;
+  }
+  .equipe-cartoes {
+    margin: -2.25rem 0.75rem 0;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .equipe-numeros {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}
