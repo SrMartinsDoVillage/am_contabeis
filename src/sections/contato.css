@@ -253,24 +253,66 @@
 
 .contato-midia {
   position: relative;
+  display: grid;
+  gap: 1.15rem;
 }
 
-.contato-foto-quadro {
+.contato-resumo-escrito {
   border-radius: var(--raio-foto);
-  aspect-ratio: 4 / 4.3;
+  background: var(--noite);
+  color: var(--claro);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border: 1px solid var(--linha-clara);
+  display: grid;
+  gap: 1rem;
+}
+
+.contato-resumo-rotulo {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--metal-claro);
+}
+
+.contato-resumo-escrito h3 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.15rem, 1rem + 0.55vw, 1.45rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--claro);
+}
+
+.contato-checklist {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.35rem;
+}
+
+.contato-checklist li {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--linha-clara);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(245, 242, 237, 0.86);
+}
+
+.contato-checklist strong {
+  color: var(--metal-claro);
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.35rem;
 }
 
 .contato-endereco {
   position: relative;
   z-index: 2;
-  margin: -3.75rem 1.25rem 0;
   border-radius: var(--raio-cartao);
   padding: 1.35rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 11.5rem;
   gap: 1.15rem;
   align-items: center;
-  box-shadow: 0 24px 48px rgba(26, 25, 24, 0.14);
+  box-shadow: 0 20px 42px rgba(26, 25, 24, 0.1);
 }
 
 .contato-endereco-info {
@@ -353,16 +395,7 @@
   .contato-grade {
     grid-template-columns: 1fr;
   }
-  .contato-midia {
-    margin-top: 0;
-    margin-right: 0;
-  }
-  .contato-foto-quadro {
-    border-radius: var(--raio-foto);
-    aspect-ratio: 4 / 3.4;
-  }
   .contato-endereco {
-    margin: -2.25rem 0.75rem 0;
     grid-template-columns: 1fr;
   }
   .contato-mapa {

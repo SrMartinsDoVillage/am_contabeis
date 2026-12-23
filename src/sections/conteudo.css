@@ -1,4 +1,4 @@
-/* 07 — Conteúdo: foto editorial alinhada + 4 cartões tipográficos que abrem o artigo no painel */
+/* 07 — Conteúdo: cabeçalho editorial + 4 cartões tipográficos que abrem o artigo no painel */
 .conteudo-miolo {
   position: relative;
   z-index: 1;
@@ -8,19 +8,19 @@
 
 .conteudo-topo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: end;
 }
 
 .conteudo-texto {
   display: grid;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
-.conteudo-foto-quadro {
-  border-radius: var(--raio-foto);
-  aspect-ratio: 4 / 3;
+.conteudo-intro {
+  display: grid;
+  gap: 1.35rem;
 }
 
 .artigos-grade {

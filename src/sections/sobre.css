@@ -33,7 +33,11 @@
 
 .sobre-foto-quadro {
   border-radius: var(--raio-foto);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 4.4;
+}
+
+.sobre-foto-quadro img {
+  object-position: top center;
 }
 
 .sobre-painel {
