@@ -1,4 +1,4 @@
-/* Topo: transparente sobre o hero, vira barra escura de 54px ao passar, some descendo e volta subindo */
+/* Topo: observa seções sem ler layout durante a rolagem e recolhe suavemente ao descer */
 export function iniciarTopo() {
   const topo = document.querySelector('[data-topo]');
   const hero = document.querySelector('[data-hero]');
@@ -48,30 +48,60 @@ export function iniciarTopo() {
     for (const { sec } of secoes) obsSec.observe(sec);
   }
 
+  let passouHero = false;
+  if ('IntersectionObserver' in window && hero) {
+    const obsHero = new IntersectionObserver(
+      (entradas) => {
+        const e = entradas[0];
+        if (!e) return;
+        passouHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+        topo.classList.toggle('topo-barra', passouHero);
+        topo.classList.toggle('topo-sobre-hero', !passouHero);
+        if (!passouHero) {
+          topo.classList.remove('topo-oculto');
+          if (window.scrollY < 160) definirAtivo('');
+        }
+      },
+      { threshold: 0.14 },
+    );
+    obsHero.observe(hero);
+  } else {
+    topo.classList.add('topo-sobre-hero');
+  }
+
   let ultimoY = window.scrollY;
-  const atualizarTopo = () => {
+  let rafPendente = false;
+
+  const atualizarDirecao = () => {
+    rafPendente = false;
     const y = window.scrollY;
-    const limiteHero = hero ? hero.offsetHeight * 0.72 : 420;
-    const passouHero = y > limiteHero;
-
-    topo.classList.toggle('topo-barra', passouHero);
-    topo.classList.toggle('topo-sobre-hero', !passouHero);
-
-    if (!passouHero) {
+    if (!passouHero || y <= 40) {
       topo.classList.remove('topo-oculto');
-      if (y < limiteHero * 0.4) definirAtivo('');
-    } else if (y > ultimoY + 8) {
+      if (y < 140) definirAtivo('');
+    } else if (y > ultimoY + 10) {
       topo.classList.add('topo-oculto');
-    } else if (y < ultimoY - 8) {
+    } else if (y < ultimoY - 10) {
       topo.classList.remove('topo-oculto');
     }
     ultimoY = y;
   };
 
-  window.addEventListener('scroll', atualizarTopo, { passive: true });
-  window.addEventListener('resize', () => {
-    const ativo = links.find((l) => l.dataset.nav === ativoId);
-    if (ativo) moverRealce(ativo);
-  }, { passive: true });
-  atualizarTopo();
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (rafPendente) return;
+      rafPendente = true;
+      requestAnimationFrame(atualizarDirecao);
+    },
+    { passive: true },
+  );
+
+  window.addEventListener(
+    'resize',
+    () => {
+      const ativo = links.find((l) => l.dataset.nav === ativoId);
+      if (ativo) moverRealce(ativo);
+    },
+    { passive: true },
+  );
 }

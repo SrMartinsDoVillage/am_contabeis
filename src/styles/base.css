@@ -185,22 +185,14 @@ ol {
 
 .gruda {
   position: relative;
-  will-change: transform;
 }
 
 .gruda-alvo {
-  transform: translate3d(0, calc(var(--gruda-sobe, 0) * -1px), 0);
-  will-change: transform;
+  position: relative;
 }
 
-.gruda::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: #000;
-  opacity: var(--gruda-veu, 0);
-  pointer-events: none;
-  z-index: 20;
+main > section[id] {
+  scroll-margin-top: 3.5rem;
 }
 
 /* Marca d'água gigante com selo que se desenha */
@@ -212,7 +204,6 @@ ol {
   opacity: 0.13;
   pointer-events: none;
   z-index: 0;
-  transform: translate3d(0, var(--paralaxe-selo, 0px), 0);
 }
 
 .secao-escura .marca-agua {
@@ -231,7 +222,7 @@ html.js .secao-escura .marca-agua[data-revela='some'].entrou {
 .marca-agua .selo-letra {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  transition: stroke-dashoffset 1.35s var(--sai);
+  transition: stroke-dashoffset 0.75s var(--sai);
 }
 
 .marca-agua.entrou .selo-aro-fora {
@@ -240,31 +231,31 @@ html.js .secao-escura .marca-agua[data-revela='some'].entrou {
 
 .marca-agua.entrou .selo-aro-dentro {
   stroke-dashoffset: 0;
-  transition-delay: 0.12s;
+  transition-delay: 0.06s;
 }
 
 .marca-agua.entrou .selo-letra {
   stroke-dashoffset: 0;
-  transition-delay: 0.24s;
+  transition-delay: 0.12s;
 }
 
-/* Entradas data-revela */
+/* Entradas data-revela rápidas e em GPU (opacity/transform) */
 html.js [data-revela] {
   opacity: 0;
 }
 
 html.js [data-revela='sobe'] {
-  transform: translate3d(0, 26px, 0);
-  transition: opacity 1.05s var(--sai), transform 1.05s var(--sai);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.42s var(--sai), transform 0.42s var(--sai);
 }
 
 html.js [data-revela='lado'] {
-  transform: translate3d(26px, 0, 0);
-  transition: opacity 1.05s var(--sai), transform 1.05s var(--sai);
+  transform: translate3d(14px, 0, 0);
+  transition: opacity 0.42s var(--sai), transform 0.42s var(--sai);
 }
 
 html.js [data-revela='some'] {
-  transition: opacity 0.9s var(--sai);
+  transition: opacity 0.4s var(--sai);
 }
 
 html.js [data-revela].entrou {
@@ -272,7 +263,7 @@ html.js [data-revela].entrou {
   transform: translate3d(0, 0, 0);
 }
 
-/* Máscara de abertura para fotos (aplicada no picture/img interno para o observador medir a caixa inteira) */
+/* Fotos visíveis sem corte clip-path nem recálculo por rolagem */
 .foto-quadro {
   position: relative;
   overflow: hidden;
@@ -292,27 +283,14 @@ html.js [data-revela].entrou {
 }
 
 html.js [data-revela='foto'] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.48s var(--sai), transform 0.48s var(--sai);
+}
+
+html.js [data-revela='foto'].entrou {
   opacity: 1;
-}
-
-html.js [data-revela='foto'] > picture,
-html.js [data-revela='foto'] > img {
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.25s var(--sai);
-}
-
-html.js [data-revela='foto'] img {
-  transform: scale(1.14) translate3d(0, var(--paralaxe-y, 0%), 0);
-  transition: transform 1.35s var(--sai);
-}
-
-html.js [data-revela='foto'].entrou > picture,
-html.js [data-revela='foto'].entrou > img {
-  clip-path: inset(0 0 0 0);
-}
-
-html.js [data-revela='foto'].entrou img {
-  transform: scale(1.07) translate3d(0, var(--paralaxe-y, 0%), 0);
+  transform: translate3d(0, 0, 0);
 }
 
 /* Título por linhas dentro de máscara (folga superior evita corte em acentos maiúsculos) */
@@ -333,24 +311,24 @@ html.js [data-revela='linhas'] {
 
 html.js [data-revela='linhas'] .linha-conteudo {
   transform: translate3d(0, 108%, 0);
-  transition: transform 0.95s var(--sai);
-  transition-delay: calc(var(--linha-i, 0) * 95ms);
+  transition: transform 0.46s var(--sai);
+  transition-delay: calc(var(--linha-i, 0) * 45ms);
 }
 
 html.js [data-revela='linhas'].entrou .linha-conteudo {
   transform: translate3d(0, 0, 0);
 }
 
-/* Grupo em escada de 85ms */
+/* Grupo em escada de 45ms */
 html.js [data-revela='grupo'] {
   opacity: 1;
 }
 
 html.js [data-revela='grupo'] > * {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 0.9s var(--sai), transform 0.9s var(--sai);
-  transition-delay: calc(var(--filho-i, 0) * 85ms);
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.4s var(--sai), transform 0.4s var(--sai);
+  transition-delay: calc(var(--filho-i, 0) * 45ms);
 }
 
 html.js [data-revela='grupo'].entrou > * {
@@ -360,13 +338,11 @@ html.js [data-revela='grupo'].entrou > * {
 
 @media (prefers-reduced-motion: reduce) {
   html.js [data-revela],
-  html.js [data-revela='foto'] > picture,
-  html.js [data-revela='foto'] > img,
+  html.js [data-revela='foto'],
   html.js [data-revela='linhas'] .linha-conteudo,
   html.js [data-revela='grupo'] > * {
     opacity: 1 !important;
     transform: none !important;
-    clip-path: none !important;
     transition: none !important;
   }
 
@@ -374,9 +350,5 @@ html.js [data-revela='grupo'].entrou > * {
   .marca-agua .selo-letra {
     stroke-dashoffset: 0 !important;
     transition: none !important;
-  }
-
-  .gruda::after {
-    display: none;
   }
 }

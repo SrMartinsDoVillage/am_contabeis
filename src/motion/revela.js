@@ -1,4 +1,4 @@
-/* Entradas data-revela a 91% da tela e contagem tabular de números data-conta em 1,5 s */
+/* Entradas leves via IntersectionObserver (zero leitura de layout durante a rolagem) */
 export function iniciarRevela() {
   const alvos = [...document.querySelectorAll('[data-revela]')];
   const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +14,7 @@ export function iniciarRevela() {
       return;
     }
 
-    const duracao = 1500;
+    const duracao = 950;
     const inicio = performance.now();
     const passo = (agora) => {
       const p = Math.min((agora - inicio) / duracao, 1);
@@ -40,22 +40,20 @@ export function iniciarRevela() {
   const obs = new IntersectionObserver(
     (entradas) => {
       for (const e of entradas) {
-        const naTela = e.isIntersecting || e.boundingClientRect.top <= window.innerHeight * 0.91;
+        const naTela = e.isIntersecting || e.boundingClientRect.top <= window.innerHeight + 90;
         if (!naTela) continue;
         revelar(e.target);
         obs.unobserve(e.target);
       }
     },
-    { threshold: 0.01, rootMargin: '0px 0px -9% 0px' },
+    { threshold: 0.01, rootMargin: '90px 0px -3% 0px' },
   );
 
   for (const el of alvos) obs.observe(el);
 
-  /* Garante revelação em saltos rápidos de âncora sem depender apenas do observador */
-  let rafCheck = 0;
-  const conferirVisiveis = () => {
-    rafCheck = 0;
-    const limite = window.innerHeight * 0.91;
+  /* Garante que elementos já acima do ponto atual apareçam após saltos de âncora */
+  const conferirAcima = () => {
+    const limite = window.innerHeight + 90;
     for (const el of alvos) {
       if (el.classList.contains('entrou')) continue;
       if (el.getBoundingClientRect().top <= limite) {
@@ -64,7 +62,9 @@ export function iniciarRevela() {
       }
     }
   };
-  window.addEventListener('scroll', () => {
-    if (!rafCheck) rafCheck = requestAnimationFrame(conferirVisiveis);
-  }, { passive: true });
+
+  if ('onscrollend' in window) {
+    window.addEventListener('scrollend', conferirAcima, { passive: true });
+  }
+  window.addEventListener('hashchange', conferirAcima, { passive: true });
 }

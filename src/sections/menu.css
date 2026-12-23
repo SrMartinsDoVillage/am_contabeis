@@ -40,19 +40,16 @@ dialog.menu-painel:modal {
 
 dialog.menu-painel::backdrop {
   background: rgba(15, 14, 13, 0);
-  backdrop-filter: blur(0px);
   overflow: hidden;
   overscroll-behavior: contain;
-  transition: background-color 0.28s var(--vai), backdrop-filter 0.28s var(--vai), display 0.28s, overlay 0.28s;
+  transition: background-color 0.24s var(--vai), display 0.24s, overlay 0.24s;
   transition-behavior: allow-discrete;
 }
 
 dialog.menu-painel[open]:not([data-closing])::backdrop {
-  background: rgba(15, 14, 13, 0.65);
-  backdrop-filter: blur(4px);
+  background: rgba(15, 14, 13, 0.72);
   @starting-style {
     background: rgba(15, 14, 13, 0);
-    backdrop-filter: blur(0px);
   }
 }
 

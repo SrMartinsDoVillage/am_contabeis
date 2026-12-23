@@ -141,16 +141,32 @@ export function iniciarHero({ abrirArea }) {
 
   const ativoAgora = () => !pausadoUsuario && visivelTela && !document.hidden;
 
-  const tick = (agora) => {
-    if (ativoAgora()) {
-      const decorrido = agora - inicioCiclo;
-      const frac = Math.min(decorrido / DURACAO_MS, 1);
-      if (barraTempo) barraTempo.style.transform = `scaleX(${frac.toFixed(4)})`;
-      if (decorrido >= DURACAO_MS) {
-        aplicarArea(indice + 1);
-      }
-    }
+  /* Pré-carrega e decodifica o retrato secundário para troca instantânea no card */
+  const retratoSec = new Image();
+  retratoSec.src = './img/retrato-2-320.webp';
+  retratoSec.decode?.().catch(() => {});
+
+  const agendarProximoQuadro = () => {
+    if (rafId || !ativoAgora()) return;
     rafId = requestAnimationFrame(tick);
+  };
+
+  const pararQuadro = () => {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  };
+
+  const tick = (agora) => {
+    rafId = 0;
+    if (!ativoAgora()) return;
+    const decorrido = agora - inicioCiclo;
+    const frac = Math.min(decorrido / DURACAO_MS, 1);
+    if (barraTempo) barraTempo.style.transform = `scaleX(${frac.toFixed(4)})`;
+    if (decorrido >= DURACAO_MS) {
+      aplicarArea(indice + 1);
+    }
+    agendarProximoQuadro();
   };
 
   pilulas.forEach((btn, i) => {
@@ -178,12 +194,14 @@ export function iniciarHero({ abrirArea }) {
     pausadoUsuario = !pausadoUsuario;
     if (pausadoUsuario) {
       decorridoPausa = performance.now() - inicioCiclo;
+      pararQuadro();
       btnPausa.setAttribute('aria-label', 'Retomar rotação automática das áreas');
       if (icoPausa) icoPausa.textContent = '▶';
     } else {
       inicioCiclo = performance.now() - decorridoPausa;
       btnPausa.setAttribute('aria-label', 'Pausar rotação automática das áreas');
       if (icoPausa) icoPausa.textContent = '❚❚';
+      agendarProximoQuadro();
     }
   });
 
@@ -198,10 +216,13 @@ export function iniciarHero({ abrirArea }) {
         const vis = entradas[0]?.isIntersecting ?? true;
         if (vis && !visivelTela) {
           inicioCiclo = performance.now() - decorridoPausa;
+          visivelTela = true;
+          agendarProximoQuadro();
         } else if (!vis && visivelTela) {
           decorridoPausa = performance.now() - inicioCiclo;
+          visivelTela = false;
+          pararQuadro();
         }
-        visivelTela = vis;
       },
       { threshold: 0.05 },
     );
@@ -211,11 +232,13 @@ export function iniciarHero({ abrirArea }) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       decorridoPausa = performance.now() - inicioCiclo;
+      pararQuadro();
     } else {
       inicioCiclo = performance.now() - decorridoPausa;
+      agendarProximoQuadro();
     }
   });
 
-  rafId = requestAnimationFrame(tick);
-  return () => cancelAnimationFrame(rafId);
+  agendarProximoQuadro();
+  return () => pararQuadro();
 }

@@ -5,8 +5,8 @@
   left: 0;
   right: 0;
   z-index: 60;
-  padding: 16px 24px;
-  transition: transform 0.55s var(--sai), opacity 0.55s var(--sai), background-color 0.35s var(--vai), border-color 0.35s var(--vai), padding 0.35s var(--vai);
+  padding: 12px 24px;
+  transition: transform 0.35s var(--sai), opacity 0.35s var(--sai), background-color 0.25s var(--vai), border-color 0.25s var(--vai);
 }
 
 html.js:not(.aberta) .topo {
@@ -59,10 +59,8 @@ html.js:not(.aberta) .topo {
   padding: 4px;
   height: 40px;
   border-radius: 999px;
-  background: rgba(27, 26, 24, 0.52);
+  background: rgba(24, 23, 21, 0.88);
   border: 1px solid var(--vidro-borda-escura);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
 }
 
 .topo-realce {
@@ -126,14 +124,12 @@ html.js:not(.aberta) .topo {
   height: 40px;
   border-radius: 999px;
   border: 1px solid var(--vidro-borda-escura);
-  background: rgba(27, 26, 24, 0.56);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(24, 23, 21, 0.88);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--claro);
-  transition: background-color 0.25s var(--vai), border-color 0.25s var(--vai), transform 0.25s var(--vai);
+  transition: background-color 0.22s var(--vai), border-color 0.22s var(--vai), transform 0.22s var(--vai);
 }
 
 .topo-menu-linhas {
@@ -157,14 +153,10 @@ html.js:not(.aberta) .topo {
   }
 }
 
-/* Barra escura compacta depois do hero */
+/* Barra escura compacta depois do hero sem blur contínuo na tela */
 .topo.topo-barra {
-  padding: 7px 24px;
-  min-height: 54px;
-  background: rgba(27, 26, 24, 0.92);
+  background: rgba(27, 26, 24, 0.96);
   border-bottom: 1px solid var(--linha-clara);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .topo.topo-barra .topo-capsula,
@@ -184,10 +176,7 @@ html.js:not(.aberta) .topo {
 
 @media (max-width: 560px) {
   .topo {
-    padding: 10px 16px;
-  }
-  .topo.topo-barra {
-    padding: 7px 16px;
+    padding: 8px 16px;
   }
   .topo-cta {
     display: none;

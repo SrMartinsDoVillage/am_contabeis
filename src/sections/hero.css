@@ -43,13 +43,6 @@
   opacity: 0.94;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 92%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 92%, transparent 100%);
-  transform: scale(1);
-  transition: transform 2.6s var(--sai), opacity 1.1s var(--sai);
-}
-
-html.js:not(.aberta) .hero-foto {
-  opacity: 0;
-  transform: scale(1.06);
 }
 
 .hero-veu {
@@ -84,12 +77,12 @@ html.js:not(.aberta) .hero-foto {
 
 .hero-rotulo {
   margin-bottom: clamp(0.55rem, 1.3dvh, 0.95rem);
-  transition: opacity 0.8s var(--sai) 0.15s, transform 0.8s var(--sai) 0.15s;
+  transition: opacity 0.4s var(--sai) 0.04s, transform 0.4s var(--sai) 0.04s;
 }
 
 html.js:not(.aberta) .hero-rotulo {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 10px, 0);
 }
 
 .hero-titulo {
@@ -102,8 +95,8 @@ html.js:not(.aberta) .hero-titulo .linha-conteudo {
 }
 
 html.js.aberta .hero-titulo .linha-conteudo {
-  transition: transform 0.95s var(--sai);
-  transition-delay: calc(0.22s + var(--linha-i, 0) * 95ms);
+  transition: transform 0.48s var(--sai);
+  transition-delay: calc(0.05s + var(--linha-i, 0) * 45ms);
 }
 
 .hero-pe {
@@ -118,12 +111,12 @@ html.js.aberta .hero-titulo .linha-conteudo {
   max-inline-size: 37rem;
   display: grid;
   gap: clamp(0.65rem, 1.4dvh, 1rem);
-  transition: opacity 0.85s var(--sai) 0.6s, transform 0.85s var(--sai) 0.6s;
+  transition: opacity 0.42s var(--sai) 0.14s, transform 0.42s var(--sai) 0.14s;
 }
 
 html.js:not(.aberta) .hero-frase-col {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 12px, 0);
 }
 
 .hero-frase-palco {
@@ -209,12 +202,12 @@ html.js:not(.aberta) .hero-frase-col {
   flex-wrap: wrap;
   flex-wrap: balance;
   gap: 0.5rem;
-  transition: opacity 0.85s var(--sai) 0.75s, transform 0.85s var(--sai) 0.75s;
+  transition: opacity 0.42s var(--sai) 0.18s, transform 0.42s var(--sai) 0.18s;
 }
 
 html.js:not(.aberta) .hero-pilulas {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 12px, 0);
 }
 
 .hero-pilula {
@@ -222,14 +215,12 @@ html.js:not(.aberta) .hero-pilulas {
   padding: 0.45rem 0.95rem;
   border-radius: 999px;
   border: 1px solid rgba(245, 242, 237, 0.22);
-  background: rgba(27, 26, 24, 0.52);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: rgba(245, 242, 237, 0.88);
+  background: rgba(22, 21, 20, 0.86);
+  color: rgba(245, 242, 237, 0.9);
   font-size: 0.84rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color 0.3s var(--vai), color 0.3s var(--vai), border-color 0.3s var(--vai), transform 0.25s var(--vai);
+  transition: background-color 0.24s var(--vai), color 0.24s var(--vai), border-color 0.24s var(--vai), transform 0.2s var(--vai);
 }
 
 .hero-pilula.ativo {
@@ -250,12 +241,12 @@ html.js:not(.aberta) .hero-pilulas {
   width: min(27.5rem, 100%);
   border-radius: var(--raio-cartao);
   overflow: hidden;
-  transition: opacity 0.9s var(--sai) 0.88s, transform 0.9s var(--sai) 0.88s;
+  transition: opacity 0.45s var(--sai) 0.22s, transform 0.45s var(--sai) 0.22s;
 }
 
 html.js:not(.aberta) .hero-cartao {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 14px, 0);
 }
 
 .hero-cartao-tempo {
@@ -394,7 +385,6 @@ html.js:not(.aberta) .hero-cartao {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js:not(.aberta) .hero-foto,
   html.js:not(.aberta) .hero-rotulo,
   html.js:not(.aberta) .hero-titulo .linha-conteudo,
   html.js:not(.aberta) .hero-frase-col,

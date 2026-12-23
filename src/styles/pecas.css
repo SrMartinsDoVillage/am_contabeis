@@ -183,20 +183,16 @@
   }
 }
 
-/* Placas de vidro claro e escuro */
+/* Placas translúcidas leves sem backdrop-filter contínuo durante a rolagem */
 .vidro-claro {
   background: var(--vidro-claro);
   border: 1px solid var(--vidro-borda);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   color: var(--tinta);
 }
 
 .vidro-escuro {
   background: var(--vidro-escuro);
   border: 1px solid var(--vidro-borda-escura);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   color: var(--claro);
 }
 
@@ -248,19 +244,16 @@ dialog.painel:modal {
 
 dialog.painel::backdrop {
   background: rgba(15, 14, 13, 0);
-  backdrop-filter: blur(0px);
   overflow: hidden;
   overscroll-behavior: contain;
-  transition: background-color 0.35s var(--vai), backdrop-filter 0.35s var(--vai), display 0.35s, overlay 0.35s;
+  transition: background-color 0.28s var(--vai), display 0.28s, overlay 0.28s;
   transition-behavior: allow-discrete;
 }
 
 dialog.painel[open]:not([data-closing])::backdrop {
-  background: rgba(15, 14, 13, 0.62);
-  backdrop-filter: blur(4px);
+  background: rgba(15, 14, 13, 0.68);
   @starting-style {
     background: rgba(15, 14, 13, 0);
-    backdrop-filter: blur(0px);
   }
 }
 

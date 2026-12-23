@@ -17,10 +17,10 @@
 
   --linha: rgba(26, 25, 24, 0.14);
   --linha-clara: rgba(245, 242, 237, 0.16);
-  --vidro-claro: rgba(245, 242, 237, 0.68);
-  --vidro-borda: rgba(26, 25, 24, 0.12);
-  --vidro-escuro: rgba(27, 26, 24, 0.72);
-  --vidro-borda-escura: rgba(245, 242, 237, 0.18);
+  --vidro-claro: rgba(245, 242, 237, 0.94);
+  --vidro-borda: rgba(26, 25, 24, 0.14);
+  --vidro-escuro: rgba(24, 23, 21, 0.9);
+  --vidro-borda-escura: rgba(245, 242, 237, 0.2);
 
   --fonte-titulo: 'Red Hat Display Variable', 'Red Hat Display', system-ui, sans-serif;
   --fonte-texto: 'Red Hat Text Variable', 'Red Hat Text', system-ui, sans-serif;
@@ -57,10 +57,10 @@ html[data-tema='marinho'] {
   --metal-escuro: #5c7498;
   --linha: rgba(17, 24, 39, 0.14);
   --linha-clara: rgba(244, 246, 250, 0.16);
-  --vidro-claro: rgba(244, 246, 250, 0.72);
-  --vidro-borda: rgba(17, 24, 39, 0.12);
-  --vidro-escuro: rgba(13, 20, 36, 0.74);
-  --vidro-borda-escura: rgba(244, 246, 250, 0.18);
+  --vidro-claro: rgba(244, 246, 250, 0.94);
+  --vidro-borda: rgba(17, 24, 39, 0.14);
+  --vidro-escuro: rgba(13, 20, 36, 0.92);
+  --vidro-borda-escura: rgba(244, 246, 250, 0.2);
 }
 
 /* Variante ?tema=oliva */
