@@ -34,12 +34,18 @@
   flex-direction: column;
   align-items: stretch;
   text-align: left;
+  text-decoration: none;
   padding: 1.35rem;
   border-radius: var(--raio-cartao);
   background: var(--papel);
   border: 1px solid var(--linha);
   min-height: 15.5rem;
   transition: border-color 0.3s var(--vai), transform 0.35s var(--sai), background-color 0.3s var(--vai);
+}
+
+.artigos-grade > :nth-child(5):last-child {
+  grid-column: 1 / -1;
+  min-height: 0;
 }
 
 .artigo-corpo {
